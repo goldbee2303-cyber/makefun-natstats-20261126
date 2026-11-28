@@ -277,11 +277,11 @@ const LIFE_SOURCE = "MHLW, Abridged Life Tables 2024";
 // Tertiary attainment vs OECD average, % — OECD, Education at a Glance 2025.
 const EDUCATION_GROUPS = [
   { label: "Ages 25–34", bars: [
-    { label: "Japan", value: 66, color: "#1f3a5f" },
-    { label: "OECD average", value: 48, color: "#d9a441" } ] },
+    { label: "Japan", value: 66, color: "#3b5bdb" },
+    { label: "OECD average", value: 48, color: "#a5b4fc" } ] },
   { label: "Ages 25–64", bars: [
-    { label: "Japan", value: 57, color: "#1f3a5f" },
-    { label: "OECD average", value: 42, color: "#d9a441" } ] }
+    { label: "Japan", value: 57, color: "#3b5bdb" },
+    { label: "OECD average", value: 42, color: "#a5b4fc" } ] }
 ];
 const EDUCATION_SOURCE = "OECD, Education at a Glance 2025";
 
