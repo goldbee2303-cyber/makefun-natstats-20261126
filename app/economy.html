@@ -34,41 +34,53 @@
     <div class="cards compact">
       <div class="card">
         <p class="label">GDP, nominal</p>
-        <p class="value">$4.02 trillion</p>
-        <p class="sub">¥609.29tn (Cabinet Office first release). IMF: $4.19tn.</p>
-        <p class="src"><b>2024</b> · World Bank WDI; Cabinet Office</p>
+        <p class="value">$4.19 trillion</p>
+        <div class="spark" id="spark-gdp"></div>
+        <p class="spark-range">$4.53tn → $4.19tn · 2015–2024</p>
+        <p class="sub">¥609.29tn (Cabinet Office first release). Later revisions higher.</p>
+        <p class="src"><b>2024</b> · World Bank WDI, current vintage; Cabinet Office</p>
       </div>
       <div class="card">
         <p class="label">Real GDP growth</p>
         <p class="value">−0.2%</p>
+        <div class="spark" id="spark-growth"></div>
+        <p class="spark-range">+1.8% → −0.2% · 2015–2024</p>
         <p class="sub">Current World Bank vintage. First release (Feb 2025): +0.1%.</p>
         <p class="src"><b>2024</b> · World Bank WDI</p>
       </div>
       <div class="card">
         <p class="label">GDP per capita</p>
-        <p class="value">$32,465</p>
+        <p class="value">$33,797</p>
+        <div class="spark" id="spark-gdppc"></div>
+        <p class="spark-range">$35,665 → $33,797 · 2015–2024</p>
         <p class="sub">$52,364 at purchasing-power parity (PPP). IMF: ~$33,960.</p>
-        <p class="src"><b>2024</b> · World Bank WDI</p>
+        <p class="src"><b>2024</b> · World Bank WDI, current vintage</p>
       </div>
       <div class="card">
         <p class="label">Unemployment rate</p>
         <p class="value">2.5%</p>
+        <div class="spark" id="spark-unemp"></div>
+        <p class="spark-range">3.4% → 2.5% · 2015–2024</p>
         <p class="sub">2024 annual average; 1.76 million unemployed; lowest since 2019.</p>
         <p class="src"><b>2024</b> · Statistics Bureau of Japan, Labour Force Survey</p>
       </div>
       <div class="card">
         <p class="label">Relative poverty rate</p>
-        <p class="value">15.4%</p>
-        <p class="sub">Threshold ¥1.27m/yr (50% of median); child poverty 11.5%. No official absolute line.</p>
-        <p class="src"><b>Income year 2021</b> · MHLW, Comprehensive Survey of Living Conditions 2022</p>
+        <p class="value">15.0%</p>
+        <p class="spark-range no-chart">Survey years only: 16.1% (2012) → 15.0% (2024) — no annual data</p>
+        <p class="sub">Threshold ¥1.38m/yr (50% of median); child poverty 11.0%. Single-parent households: 44.7%.</p>
+        <p class="src"><b>Income year 2024</b> · MHLW, Comprehensive Survey of Living Conditions 2025</p>
       </div>
       <div class="card">
         <p class="label">Inflation (CPI, all items)</p>
         <p class="value">+2.7%</p>
+        <div class="spark" id="spark-cpi"></div>
+        <p class="spark-range">+0.8% → +2.7% · 2015–2024</p>
         <p class="sub">Annual average; index 108.5 (2020=100). Core +2.5%, core-core +2.4%.</p>
         <p class="src"><b>2024</b> · Statistics Bureau of Japan, CPI Annual Report</p>
       </div>
     </div>
+    <p class="vintage-note"><b>Vintage note:</b> GDP figures use the current World Bank vintage (November 2026) — $4.19 trillion and $33,797 per capita. The first-release vintage gave $4.02 trillion and $32,465. Real GDP growth 2024 is −0.2% on the current vintage (first release: +0.1%). Poverty is now 15.0% for income year 2024 (MHLW 2025 survey), replacing 15.4% for 2021.</p>
 
     <div class="note">
       <p><b>Yen GDP note:</b> ¥609.29tn is the Cabinet Office first release (Feb 2025); later revisions are higher.</p>
@@ -106,6 +118,12 @@
       <h2 id="cpi-h">CPI: headline, core, core-core, 2024</h2>
       <div class="chart" id="cpi-chart"></div>
       <p class="chart-note">Annual average change in the consumer price index. Headline = all items (index 108.5); core = less fresh food (107.9); core-core = less fresh food and energy (107.0); index 2020=100. Source: Statistics Bureau of Japan, CPI Annual Report 2024.</p>
+    </section>
+
+    <section class="panel" aria-labelledby="poverty-h">
+      <h2 id="poverty-h">Relative poverty, survey years, 2012–2024</h2>
+      <div class="chart" id="poverty-chart"></div>
+      <p class="chart-note">Share of people below 50% of median equivalised disposable income. The survey runs every 3 years, so there is no annual series — the five points above are the whole series, shown as-is with no interpolation. 2018 uses the new income standard (old standard: 15.4% overall, 13.5% child). Poverty lines: ¥1.27m/yr (2021), ¥1.38m/yr (2024). Single-parent households: 44.5% (2021), 44.7% (2024). Japan has no official absolute poverty line. Source: MHLW, Comprehensive Survey of Living Conditions.</p>
     </section>
 
     <section class="panel" aria-labelledby="sectors-h">
@@ -200,7 +218,7 @@
 <footer class="site-footer">
   <div class="wrap">
     <p><strong>Nihon Numbers</strong> is an independent reference site, not affiliated with the Statistics Bureau of Japan, e-Stat, or any government agency.</p>
-    <p>Figures verified 28 November 2026 against the sources named beside each figure.</p>
+    <p>Figures verified 28 November 2026 against the sources named beside each figure. GDP figures use the current World Bank vintage (November 2026); poverty uses the MHLW 2025 survey (income year 2024).</p>
   </div>
 </footer>
 
@@ -208,6 +226,23 @@
 <script src="charts.js"></script>
 <script>
   donutChart("gdp-donut", GDP_SECTORS, { label: "Donut chart: services 71.4%, industry 26.8%, agriculture 1.0% of GDP in 2024" });
+
+  // Card sparklines, 2015–2024 (one consistent source each; see data.js).
+  sparkline("spark-gdp", SPARK.gdp.values, { fmt: SPARK.gdp.fmt, label: "Trend 2015 to 2024: GDP nominal, $4.53tn to $4.19tn" });
+  sparkline("spark-growth", GDP_GROWTH.map(function (d) { return { year: d.year, value: d.growth }; }),
+    { fmt: function (v) { return (v > 0 ? "+" : "") + v.toFixed(1) + "%"; }, label: "Trend 2015 to 2024: real GDP growth, +1.8% to -0.2%" });
+  sparkline("spark-gdppc", SPARK.gdppc.values, { fmt: SPARK.gdppc.fmt, label: "Trend 2015 to 2024: GDP per capita, $35,665 to $33,797" });
+  sparkline("spark-unemp", SPARK.unemployment.values, { fmt: SPARK.unemployment.fmt, label: "Trend 2015 to 2024: unemployment, 3.4% to 2.5%" });
+  sparkline("spark-cpi", SPARK.inflation.values, { fmt: SPARK.inflation.fmt, label: "Trend 2015 to 2024: CPI inflation, +0.8% to +2.7%" });
+
+  // Relative poverty: survey years only (2012, 2015, 2018, 2021, 2024) —
+  // grouped bars, no interpolation between points.
+  groupedBarChart("poverty-chart", POVERTY_SURVEY.map(function (d) {
+    return { label: String(d.year), bars: [
+      { label: "All ages", value: d.all, color: "#1f3a5f" },
+      { label: "Children (≤17)", value: d.child, color: "#c0392b" } ] };
+  }), { width: 560, height: 220, max: 20,
+    label: "Grouped bar chart: relative poverty by survey year — all ages 16.1% in 2012 to 15.0% in 2024; children 16.3% to 11.0%" });
 
   // Real GDP growth: diverging bars — positive navy, negative red.
   vbarChart("gdp-growth-chart", GDP_GROWTH.map(function (d) {

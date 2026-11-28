@@ -10,10 +10,10 @@ A national statistics site for Japan, original and working, running offline in a
 
 ## Figures (all sourced on the site)
 - Population 123,802,000 (1 Oct 2024, Statistics Bureau of Japan)
-- GDP $4.02 trillion / ¥609.29 trillion (World Bank / Cabinet Office, 2024)
-- GDP per capita $32,465 (World Bank, 2024)
+- GDP $4.19 trillion / ¥609.29 trillion (World Bank, current vintage Nov 2026 / Cabinet Office first release, 2024)
+- GDP per capita $33,797 (World Bank, current vintage, 2024)
 - Unemployment 2.5% (2024, Statistics Bureau of Japan)
-- Relative poverty 15.4% (income year 2021, MHLW)
+- Relative poverty 15.0% (income year 2024, MHLW)
 - CPI +2.7% (2024, Statistics Bureau of Japan)
 - Life expectancy 84.04 years (MHLW, 2024)
 - All 47 prefectures with population, area and density (Statistics Bureau of Japan / GSI)

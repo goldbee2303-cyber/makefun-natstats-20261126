@@ -333,6 +333,134 @@
     c.appendChild(s);
   };
 
+  // Mini trend sparkline for indicator cards. values: [{ year, value }].
+  // opts: fmt (value formatter), color, height, label. The first/last
+  // values are shown by the caller as a text range under the chart; the
+  // SVG itself carries the line, end dots and (when the series crosses
+  // zero) a dashed zero line. One accent colour everywhere (red).
+  window.sparkline = function (container, values, opts) {
+    opts = opts || {};
+    const c = typeof container === "string" ? document.getElementById(container) : container;
+    if (!c || !values || values.length < 2) return;
+    const W = 200, H = opts.height || 44, padX = 4, padT = 6, padB = 6;
+    const color = opts.color || RED;
+    const fmt = opts.fmt || (v => String(v));
+    const vals = values.map(d => d.value);
+    let lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals);
+    const span = (hi - lo) || Math.abs(hi) || 1;
+    lo -= span * 0.12; hi += span * 0.12;
+    const x = i => padX + (i * (W - 2 * padX)) / (values.length - 1);
+    const y = v => padT + (1 - (v - lo) / (hi - lo)) * (H - padT - padB);
+    const s = svg(W, H, "0 0 " + W + " " + H, opts.label || "Trend 2015 to 2024");
+    if (lo < 0 && hi > 0) {
+      s.appendChild(el("line", { x1: padX, x2: W - padX, y1: y(0), y2: y(0), stroke: "#9aa9bb", "stroke-width": 1, "stroke-dasharray": "3 3" }));
+    }
+    const pts = values.map((d, i) => x(i).toFixed(1) + "," + y(d.value).toFixed(1)).join(" ");
+    s.appendChild(el("polygon", { points: padX + "," + y(lo) + " " + pts + " " + (W - padX) + "," + y(lo), fill: color, opacity: 0.08 }));
+    s.appendChild(el("polyline", { points: pts, fill: "none", stroke: color, "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round" }));
+    s.appendChild(el("circle", { cx: x(0), cy: y(vals[0]), r: 2.5, fill: color, stroke: "#fff", "stroke-width": 1 }));
+    s.appendChild(el("circle", { cx: x(values.length - 1), cy: y(vals[vals.length - 1]), r: 2.5, fill: color, stroke: "#fff", "stroke-width": 1 }));
+    c.innerHTML = "";
+    c.appendChild(s);
+  };
+
+  // Japan choropleth map (47 prefectures, PREF_MAP in map.js + PREFECTURES
+  // in data.js). opts: mode "density" | "population", labels (default true),
+  // height. Colours are a sequential navy scale; the legend is HTML below
+  // the SVG. Clicking a prefecture shows its figures in the readout line.
+  const MAP_COLORS = ["#e6edf3", "#c9d6e4", "#a3bcd2", "#7398b8", "#47739e", "#26517c", "#102a45"];
+  const MAP_DENSITY_BINS = [
+    { max: 100, label: "< 100" }, { max: 200, label: "100–200" }, { max: 400, label: "200–400" },
+    { max: 800, label: "400–800" }, { max: 1500, label: "800–1,500" }, { max: 3000, label: "1,500–3,000" },
+    { max: Infinity, label: "> 3,000" }
+  ];
+  const MAP_POP_BINS = [
+    { max: 1e6, label: "< 1m" }, { max: 2e6, label: "1–2m" }, { max: 3e6, label: "2–3m" },
+    { max: 5e6, label: "3–5m" }, { max: 7.5e6, label: "5–7.5m" }, { max: 1e7, label: "7.5–10m" },
+    { max: Infinity, label: "> 10m" }
+  ];
+  // Label offsets (viewBox units) from each centroid, with leader lines.
+  // Tokyo and Kanagawa sit almost on top of each other, so Tokyo labels
+  // to the right and Kanagawa to the lower left.
+  const MAP_LABELS = {
+    Tokyo: { dx: 16, dy: -8, anchor: "start" },
+    Osaka: { dx: -14, dy: -4, anchor: "end" },
+    Kanagawa: { dx: 14, dy: 20, anchor: "start" }
+  };
+  window.renderJapanMap = function (containerId, opts) {
+    opts = opts || {};
+    const c = document.getElementById(containerId);
+    if (!c || typeof PREF_MAP === "undefined") return;
+    const mode = opts.mode || "density";
+    const bins = mode === "population" ? MAP_POP_BINS : MAP_DENSITY_BINS;
+    const byName = {};
+    PREFECTURES.forEach(p => { byName[p.name] = p; });
+    function bucket(v) {
+      for (let i = 0; i < bins.length; i++) if (v <= bins[i].max) return i;
+      return bins.length - 1;
+    }
+    const W = 440, H = 540;
+    const s = svg(W, H, MAP_VIEWBOX, mode === "population"
+      ? "Choropleth map of Japan: population by prefecture, 2024"
+      : "Choropleth map of Japan: population density by prefecture, 2024");
+    s.setAttribute("class", "japan-map");
+    PREF_MAP.forEach(p => {
+      const pref = byName[p.name];
+      if (!pref) return;
+      const v = mode === "population" ? pref.pop : density(pref);
+      const path = el("path", {
+        d: p.d, fill: MAP_COLORS[bucket(v)],
+        stroke: "#ffffff", "stroke-width": 0.8, "data-name": p.name
+      });
+      const title = document.createElementNS(NS, "title");
+      title.textContent = p.name + " — " + fmt(pref.pop) + " people, " +
+        density(pref).toLocaleString("en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + " per km²";
+      path.appendChild(title);
+      path.addEventListener("click", function () {
+        s.querySelectorAll("path").forEach(pp => pp.classList.remove("selected"));
+        path.classList.add("selected");
+        const readout = document.getElementById(containerId + "-readout");
+        if (readout) {
+          readout.textContent = p.name + " — population " + fmt(pref.pop) +
+            " · area " + fmt(pref.area) + " km² · density " +
+            density(pref).toLocaleString("en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + " per km² (2024).";
+        }
+      });
+      s.appendChild(path);
+    });
+    if (opts.labels !== false) {
+      Object.keys(MAP_LABELS).forEach(name => {
+        const p = PREF_MAP.find(pp => pp.name === name);
+        if (!p) return;
+        const lab = MAP_LABELS[name];
+        const tx = p.cx + lab.dx, ty = p.cy + lab.dy;
+        s.appendChild(el("circle", { cx: p.cx, cy: p.cy, r: 2.2, fill: "#1f3a5f", stroke: "#fff", "stroke-width": 1 }));
+        s.appendChild(el("line", { x1: p.cx, y1: p.cy, x2: tx + (lab.anchor === "start" ? -3 : 3), y2: ty - 3, stroke: "#1f3a5f", "stroke-width": 1 }));
+        const t = el("text", {
+          x: tx, y: ty, "text-anchor": lab.anchor, "font-size": 13, "font-weight": 700, fill: "#1f3a5f",
+          style: "paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round"
+        }, name);
+        s.appendChild(t);
+      });
+    }
+    c.innerHTML = "";
+    c.appendChild(s);
+    // Legend (HTML, below the SVG).
+    const leg = document.createElement("div");
+    leg.className = "map-legend";
+    const unit = mode === "population" ? "Population" : "People per km²";
+    leg.innerHTML = "<span class='map-legend-title'>" + unit + ", 2024</span>" +
+      bins.map((b, i) => "<span class='map-legend-item'><i style='background:" + MAP_COLORS[i] + "'></i>" + b.label + "</span>").join("");
+    c.appendChild(leg);
+    if (!document.getElementById(containerId + "-readout")) {
+      const r = document.createElement("p");
+      r.className = "map-readout";
+      r.id = containerId + "-readout";
+      r.textContent = "Click a prefecture to see its figures.";
+      c.appendChild(r);
+    }
+  };
+
   // Generic sortable + searchable table helper.
   window.makeTable = function (tableId, searchId, rows, columns) {
     // rows: array of arrays (cell values); columns: [{label, numeric, fmt}]

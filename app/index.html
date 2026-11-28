@@ -29,10 +29,31 @@
 <main>
   <div class="wrap">
     <h1 class="page-title">Japan at a glance</h1>
-    <p class="lede">Capital Tokyo. Currency: Japanese yen (JPY). Government: constitutional monarchy. Population rank: 11th–12th in the world. All figures sourced.</p>
+    <p class="lede">Capital Tokyo · Currency: yen (JPY) · Constitutional monarchy · Pop. rank 11th–12th.</p>
 
     <section aria-label="Key indicators">
       <div class="cards compact" id="headline-cards"></div>
+    </section>
+    <p class="vintage-note"><b>Vintage note:</b> GDP uses the current World Bank vintage (Nov 2026) — $4.19tn and $33,797 per capita (first release: $4.02tn, $32,465). Sparklines cover 2015–2024; poverty has no annual series.</p>
+
+    <section class="panel compact" aria-labelledby="map-h">
+      <h2 id="map-h">Where people live — density by prefecture, 2024</h2>
+      <div class="map-layout">
+        <div class="map-wrap" id="overview-map"></div>
+        <div class="map-side">
+          <h3>Three prefectures hold a third of Japan</h3>
+          <p>Tokyo, Kanagawa and Osaka are the densest places in the country — Tokyo packs 6,462 people into each square kilometre, more than a hundred times Hokkaido's 60. At the other end, 11 prefectures have fewer than a million residents each.</p>
+          <ol class="tight">
+            <li><b>Tokyo</b> — 6,462.1 people/km²</li>
+            <li><b>Osaka</b> — 4,596.1 people/km²</li>
+            <li><b>Kanagawa</b> — 3,818.1 people/km²</li>
+            <li><b>Saitama</b> — 1,930.6 people/km²</li>
+            <li><b>Aichi</b> — 1,442.1 people/km²</li>
+          </ol>
+          <p><a href="prefectures.html">All 47 prefectures — map, sortable table →</a></p>
+          <p class="chart-note">Boundaries: Natural Earth 10m admin-1 (via GISGP), public domain. Population: Statistics Bureau of Japan, 1 Oct 2024; area: Geospatial Information Authority of Japan (GSI). Density computed as population ÷ area.</p>
+        </div>
+      </div>
     </section>
 
     <section class="panel compact" aria-labelledby="pop-trend-h">
@@ -88,24 +109,43 @@
   <div class="wrap">
     <p><strong>Nihon Numbers</strong> is an independent reference site. It is not affiliated with the Statistics Bureau of Japan, e-Stat, or any government agency, and it does not reproduce any official branding.</p>
     <p>Figures verified 28 November 2026 against the sources named beside each figure. Where two official series differ (population reference dates, GDP vintage, trade definitions), the site says so instead of picking one silently.</p>
+    <p>GDP figures use the current World Bank vintage (November 2026); relative poverty uses the MHLW 2025 survey (income year 2024). Map data: Natural Earth, public domain.</p>
   </div>
 </footer>
 
 <script src="data.js"></script>
+<script src="map.js"></script>
 <script src="charts.js"></script>
 <script>
-  // Headline indicator cards
+  // Headline indicator cards, each with a 2015–2024 sparkline where an
+  // annual series exists. Poverty has no annual series (MHLW surveys
+  // every 3 years), so its card shows the survey-years trend in text.
   var wrap = document.getElementById("headline-cards");
   HEADLINE.forEach(function (h) {
     var card = document.createElement("div");
     card.className = "card";
+    var sp = SPARK[h.key];
+    var sparkHtml = "";
+    if (sp) {
+      sparkHtml = "<div class='spark' id='spark-" + h.key + "'></div>" +
+        "<p class='spark-range'>" + sp.range + " · 2015–2024</p>";
+    } else if (h.key === "poverty") {
+      sparkHtml = "<p class='spark-range no-chart'>Survey years only: 16.1% (2012) → 15.0% (2024) — no annual data</p>";
+    }
     card.innerHTML =
       "<p class='label'>" + h.label + "</p>" +
       "<p class='value'>" + h.value + "</p>" +
+      sparkHtml +
       "<p class='sub'>" + h.sub + "</p>" +
       "<p class='src'><b>" + h.year + "</b> · " + h.source + "</p>";
     wrap.appendChild(card);
+    if (sp) {
+      sparkline("spark-" + h.key, sp.values, { height: 34, fmt: sp.fmt,
+        label: "Trend 2015 to 2024: " + h.label + ", " + sp.range });
+    }
   });
+
+  renderJapanMap("overview-map", { mode: "density" });
 
   lineChart("pop-trend-chart", POP_TREND, { height: 130, label: "Line chart: Japan's population fell from 127.1 million in 2015 to 124.0 million in 2024" });
   donutChart("gdp-donut", GDP_SECTORS, { height: 150, label: "Donut chart: services 71.4%, industry 26.8%, agriculture 1.0% of GDP in 2024" });

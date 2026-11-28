@@ -15,10 +15,10 @@ const JAPAN = {
 
 const HEADLINE = [
   { key: "population", label: "Population", value: "123,802,000", sub: "123.802 million — down 550,000 (−0.44%) on 2023, 14th straight fall", year: "1 Oct 2024", source: "Statistics Bureau of Japan, Population Estimates" },
-  { key: "gdp", label: "GDP, nominal", value: "$4.02 trillion", sub: "¥609.29 trillion (Cabinet Office first release); IMF: $4.19 trillion", year: "2024", source: "World Bank WDI; Cabinet Office" },
-  { key: "gdppc", label: "GDP per capita", value: "$32,465", sub: "$52,364 at purchasing-power parity (PPP); IMF: ~$33,960", year: "2024", source: "World Bank WDI" },
+  { key: "gdp", label: "GDP, nominal", value: "$4.19 trillion", sub: "¥609.29tn is the Cabinet Office first release (Feb 2025); later revisions raised yen GDP — current WDI vintage", year: "2024", source: "World Bank WDI, current vintage; Cabinet Office" },
+  { key: "gdppc", label: "GDP per capita", value: "$33,797", sub: "$52,364 at purchasing-power parity (PPP); IMF: ~$33,960", year: "2024", source: "World Bank WDI, current vintage" },
   { key: "unemployment", label: "Unemployment rate", value: "2.5%", sub: "Annual average; 1.76 million unemployed; lowest since 2019", year: "2024", source: "Statistics Bureau of Japan, Labour Force Survey" },
-  { key: "poverty", label: "Relative poverty rate", value: "15.4%", sub: "Income year 2021 (latest official); threshold ¥1.27m/yr; child 11.5%", year: "2021", source: "MHLW, Living Conditions Survey 2022" },
+  { key: "poverty", label: "Relative poverty rate", value: "15.0%", sub: "Income year 2024 (latest official, MHLW 2025 survey); threshold ¥1.38m/yr; child 11.0%", year: "2024", source: "MHLW, Living Conditions Survey 2025" },
   { key: "inflation", label: "Inflation (CPI, all items)", value: "+2.7%", sub: "Annual average; index 108.5 (2020=100). Core +2.5%, core-core +2.4%", year: "2024", source: "Statistics Bureau of Japan, CPI Annual Report" }
 ];
 
@@ -90,7 +90,7 @@ const GDP_EXTRA = {
   // current vintage throughout — see GDP_GROWTH below.
   realGrowth: "−0.2%", realGrowthNote: "Current World Bank vintage; Cabinet Office first release (Feb 2025) gave +0.1%", realGrowthSource: "World Bank WDI (NY.GDP.MKTP.KD.ZG)",
   gdpYen: "¥609.29 trillion", gdpYenNote: "Cabinet Office first annual release (Feb 2025); later annual revisions are higher — the yen figure is vintage-sensitive, not final",
-  gdpUsd: "$4.02 trillion", gdpUsdNote: "World Bank WDI; IMF WEO (Oct 2026) puts it at $4.19 trillion — the difference is the exchange-rate conversion, not different yen GDP",
+  gdpUsd: "$4.19 trillion", gdpUsdNote: "World Bank WDI, current vintage (API last updated 11 Nov 2026). The first-release vintage gave $4.02tn; the revision reflects higher revised yen GDP (Cabinet Office FY2024 annual estimates, Dec 2025). IMF WEO (Oct 2026) also puts it at $4.19tn",
   gdpPcPpp: "$52,364", year: "2024"
 };
 
@@ -284,3 +284,95 @@ const EDUCATION_GROUPS = [
     { label: "OECD average", value: 42, color: "#d9a441" } ] }
 ];
 const EDUCATION_SOURCE = "OECD, Education at a Glance 2025";
+
+// ---- Sparkline series 2015–2024 (research-sparklines.md, 28 Nov 2026) ----
+// One consistent source per series for all ten years. GDP / GDP per capita /
+// CPI use the CURRENT World Bank vintage (API lastupdated 2026-11-11) —
+// that is why the 2024 endpoints ($4.19tn, $33,797) match the revised
+// headlines above, not the first-release vintage ($4.02tn, $32,465).
+// Unemployment uses the Statistics Bureau Labour Force Survey annual
+// averages (World Bank modelled ILO series agrees to 1 decimal).
+// Poverty has NO annual series: only MHLW survey points (see below).
+
+// GDP nominal, $ billion — World Bank WDI NY.GDP.MKTP.CD.
+const GDP_NOMINAL = [
+  { year: 2015, value: 4534.44 }, { year: 2016, value: 5110.36 },
+  { year: 2017, value: 5038.23 }, { year: 2018, value: 5154.29 },
+  { year: 2019, value: 5245.76 }, { year: 2020, value: 5189.20 },
+  { year: 2021, value: 5225.93 }, { year: 2022, value: 4447.98 },
+  { year: 2023, value: 4384.85 }, { year: 2024, value: 4190.01 }
+];
+const GDP_NOMINAL_SOURCE = "World Bank WDI (NY.GDP.MKTP.CD), current vintage";
+// Peak 2021 ($5.23tn); the 2022–2024 fall is mostly yen weakness vs the
+// dollar, not real contraction (real GDP 2022 +1.3%, 2023 +0.7%, 2024 −0.2%).
+
+// GDP per capita, current US$ — World Bank WDI NY.GDP.PCAP.CD.
+const GDP_PC = [
+  { year: 2015, value: 35665 }, { year: 2016, value: 40215 },
+  { year: 2017, value: 39680 }, { year: 2018, value: 40645 },
+  { year: 2019, value: 41425 }, { year: 2020, value: 41099 },
+  { year: 2021, value: 41581 }, { year: 2022, value: 35548 },
+  { year: 2023, value: 35215 }, { year: 2024, value: 33797 }
+];
+const GDP_PC_SOURCE = "World Bank WDI (NY.GDP.PCAP.CD), current vintage";
+
+// Unemployment, annual average % — Statistics Bureau of Japan, Labour
+// Force Survey (Basic Tabulation, long-term Table 2-1, original data).
+const UNEMPLOYMENT_LFS = [
+  { year: 2015, value: 3.4 }, { year: 2016, value: 3.1 },
+  { year: 2017, value: 2.8 }, { year: 2018, value: 2.5 },
+  { year: 2019, value: 2.4 }, { year: 2020, value: 2.8 },
+  { year: 2021, value: 2.8 }, { year: 2022, value: 2.6 },
+  { year: 2023, value: 2.6 }, { year: 2024, value: 2.5 }
+];
+const UNEMPLOYMENT_SOURCE = "Statistics Bureau of Japan, Labour Force Survey (annual averages)";
+
+// CPI, all items, YoY % (annual average) — World Bank WDI FP.CPI.TOTL.ZG,
+// which mirrors the Statistics Bureau CPI; cross-checked against the
+// Statistics Bureau CPI Annual Report 2024 (+2.7%) and IMF WEO.
+// Unrounded API values are stored so 2020 formats as −0.0%, as published.
+const CPI_YOY = [
+  { year: 2015, value: 0.80 }, { year: 2016, value: -0.13 },
+  { year: 2017, value: 0.48 }, { year: 2018, value: 0.99 },
+  { year: 2019, value: 0.47 }, { year: 2020, value: -0.02 },
+  { year: 2021, value: -0.23 }, { year: 2022, value: 2.50 },
+  { year: 2023, value: 3.27 }, { year: 2024, value: 2.74 }
+];
+const CPI_YOY_SOURCE = "World Bank WDI (FP.CPI.TOTL.ZG); Statistics Bureau CPI Annual Report";
+
+// Relative poverty, survey years only — MHLW, Comprehensive Survey of
+// Living Conditions. NO annual series exists (survey every 3 years);
+// do NOT interpolate between these points. 2018 uses the NEW OECD
+// income standard (old standard: 15.4% overall, 13.5% child); since
+// 2021 all figures use the new standard. Thresholds: ¥1.27m/yr (2021),
+// ¥1.38m/yr (2024). Single-parent households: 44.5% (2021), 44.7% (2024).
+const POVERTY_SURVEY = [
+  { year: 2012, all: 16.1, child: 16.3 },
+  { year: 2015, all: 15.7, child: 13.9 },
+  { year: 2018, all: 15.7, child: 14.0 },
+  { year: 2021, all: 15.4, child: 11.5 },
+  { year: 2024, all: 15.0, child: 11.0 }
+];
+const POVERTY_SURVEY_SOURCE = "MHLW, Comprehensive Survey of Living Conditions (income years; survey every 3 years)";
+const POVERTY_SURVEY_NOTE = "2018 uses the new income standard (old standard: 15.4% overall, 13.5% child). Survey years only — no annual data; points are not interpolated.";
+
+// Sparkline wiring for the six headline cards, keyed by HEADLINE key.
+// poverty is deliberately null: no annual series exists (see above).
+const SPARK = {
+  population: { values: POP_TREND.map(function (d) { return { year: d.year, value: d.pop }; }),
+    fmt: function (v) { return (v / 1e6).toFixed(1) + "m"; },
+    range: "127.1m → 124.0m", source: "World Bank WDI (SP.POP.TOTL)" },
+  gdp: { values: GDP_NOMINAL,
+    fmt: function (v) { return "$" + (v / 1000).toFixed(2) + "tn"; },
+    range: "$4.53tn → $4.19tn", source: "World Bank WDI, current vintage" },
+  gdppc: { values: GDP_PC,
+    fmt: function (v) { return "$" + Math.round(v).toLocaleString("en-US"); },
+    range: "$35,665 → $33,797", source: "World Bank WDI, current vintage" },
+  unemployment: { values: UNEMPLOYMENT_LFS,
+    fmt: function (v) { return v.toFixed(1) + "%"; },
+    range: "3.4% → 2.5%", source: "Statistics Bureau, Labour Force Survey" },
+  poverty: null,
+  inflation: { values: CPI_YOY,
+    fmt: function (v) { return (v > 0 ? "+" : "") + v.toFixed(1) + "%"; },
+    range: "+0.8% → +2.7%", source: "World Bank WDI; Statistics Bureau CPI" }
+};
