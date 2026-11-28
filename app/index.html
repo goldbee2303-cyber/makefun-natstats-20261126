@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nihon Numbers — Japan in Numbers</title>
+<meta name="description" content="Verified national statistics for Japan: population, economy, prefectures. Every figure shown with its source and year.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <div class="brand">
+      <span class="mark" aria-hidden="true">日</span>
+      <h1>Nihon Numbers</h1>
+      <p class="tagline">Japan in numbers — verified, sourced, plainly stated</p>
+    </div>
+    <nav class="main-nav" aria-label="Main navigation">
+      <ul>
+        <li><a href="index.html" aria-current="page">Overview</a></li>
+        <li><a href="population.html">Population</a></li>
+        <li><a href="economy.html">Economy</a></li>
+        <li><a href="prefectures.html">Prefectures</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <h1 class="page-title">Japan at a glance</h1>
+    <p class="lede">Capital Tokyo. Currency: Japanese yen (JPY). Government: constitutional monarchy with a parliamentary system. Population rank: 11th–12th in the world. Every figure on this site is shown with its source and year — nothing is estimated.</p>
+
+    <section aria-label="Key indicators">
+      <div class="cards" id="headline-cards"></div>
+    </section>
+
+    <section class="panel" aria-labelledby="pop-trend-h">
+      <h2 id="pop-trend-h">Population trend, 2015–2024</h2>
+      <div class="chart" id="pop-trend-chart"></div>
+      <p class="chart-note">Source: World Bank, World Development Indicators (SP.POP.TOTL, mid-year). This series is used for the trend because it is a single consistent 10-year series. It differs slightly from the Statistics Bureau's 1-October estimates (2024: 123,975,371 vs 123,802,000) because of reference date and revision vintage — the two series are never mixed.</p>
+    </section>
+
+    <div class="grid-2">
+      <section class="panel" aria-labelledby="gdp-sector-h">
+        <h2 id="gdp-sector-h">GDP by sector, 2024</h2>
+        <div class="chart" id="gdp-donut"></div>
+        <p class="chart-note">Source: World Bank WDI, value added by sector (% of GDP), 2024. The three shares sum to 99.2%; the remaining ~0.8% is taxes less subsidies on products and is shown as the residual slice. Manufacturing (18.8% of GDP) is a subset of industry.</p>
+      </section>
+
+      <section class="panel" aria-labelledby="age-h">
+        <h2 id="age-h">Age structure, 1 Oct 2024</h2>
+        <div class="chart" id="age-chart"></div>
+        <p class="chart-note">Source: Statistics Bureau of Japan, Current Population Estimates. 29.3% of the population is aged 65 or older; 11.2% is under 15.</p>
+      </section>
+    </div>
+
+    <section class="panel" aria-labelledby="more-h">
+      <h2 id="more-h">More numbers</h2>
+      <div class="cards">
+        <div class="card">
+          <p class="label">Life expectancy</p>
+          <p class="value">87.13 <span style="font-size:.55em">years</span></p>
+          <p class="sub">Women — world #1 for women, 40th straight year. Men: 81.09 years (world #6). Both sexes: 84.04 years.</p>
+          <p class="src"><b>2024</b> · MHLW, Abridged Life Tables 2024</p>
+        </div>
+        <div class="card">
+          <p class="label">Tertiary education</p>
+          <p class="value">66%</p>
+          <p class="sub">Of 25–34-year-olds hold a tertiary qualification (OECD average 48%). Ages 25–64: 57% (OECD average 42%). Japan does not publish a literacy rate, so tertiary attainment is the education headline.</p>
+          <p class="src"><b>2024</b> · OECD, Education at a Glance 2025</p>
+        </div>
+        <div class="card">
+          <p class="label">Total area</p>
+          <p class="value">377,975 <span style="font-size:.55em">km²</span></p>
+          <p class="sub">Land area (excluding inland water): 364,569 km². Population density: 327.5 persons/km² on total area.</p>
+          <p class="src"><b>2024</b> · Geospatial Information Authority of Japan (GSI), 2024 National Area Survey; World Bank WDI</p>
+        </div>
+      </div>
+      <p><a href="population.html">Population — prefectures, age structure, births &amp; deaths →</a></p>
+      <p><a href="economy.html">Economy — GDP, growth, sectors &amp; trade →</a></p>
+      <p><a href="prefectures.html">All 47 prefectures — sortable, searchable table →</a></p>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p><strong>Nihon Numbers</strong> is an independent reference site. It is not affiliated with the Statistics Bureau of Japan, e-Stat, or any government agency, and it does not reproduce any official branding.</p>
+    <p>Figures verified 28 November 2026 against the sources named beside each figure. Where two official series differ (population reference dates, GDP vintage, trade definitions), the site says so instead of picking one silently.</p>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script src="charts.js"></script>
+<script>
+  // Headline indicator cards
+  var wrap = document.getElementById("headline-cards");
+  HEADLINE.forEach(function (h) {
+    var card = document.createElement("div");
+    card.className = "card";
+    card.innerHTML =
+      "<p class='label'>" + h.label + "</p>" +
+      "<p class='value'>" + h.value + "</p>" +
+      "<p class='sub'>" + h.sub + "</p>" +
+      "<p class='src'><b>" + h.year + "</b> · " + h.source + "</p>";
+    wrap.appendChild(card);
+  });
+
+  lineChart("pop-trend-chart", POP_TREND, { label: "Line chart: Japan's population fell from 127.1 million in 2015 to 124.0 million in 2024" });
+  donutChart("gdp-donut", GDP_SECTORS, { label: "Donut chart: services 71.4%, industry 26.8%, agriculture 1.0% of GDP in 2024" });
+  ageBarChart("age-chart", AGE_STRUCTURE, { label: "Bar chart: ages 0 to 14, 11.2%; ages 15 to 64, 59.6%; ages 65 and over, 29.3%" });
+</script>
+</body>
+</html>

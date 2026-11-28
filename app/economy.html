@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Economy — Nihon Numbers</title>
+<meta name="description" content="Japan's economy: GDP, growth, sectors and trade in 2024 — all sourced.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <div class="brand">
+      <span class="mark" aria-hidden="true">日</span>
+      <h1>Nihon Numbers</h1>
+      <p class="tagline">Japan in numbers — verified, sourced, plainly stated</p>
+    </div>
+    <nav class="main-nav" aria-label="Main navigation">
+      <ul>
+        <li><a href="index.html">Overview</a></li>
+        <li><a href="population.html">Population</a></li>
+        <li><a href="economy.html" aria-current="page">Economy</a></li>
+        <li><a href="prefectures.html">Prefectures</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <h1 class="page-title">Economy</h1>
+    <p class="lede">Japan is the world's fourth-largest economy by nominal GDP. Real growth was nearly flat in 2024 (+0.1%), while exports of goods hit a record high in yen terms — even as the goods trade deficit ran for a fourth straight year.</p>
+
+    <div class="cards">
+      <div class="card">
+        <p class="label">GDP, nominal</p>
+        <p class="value">$4.02 trillion</p>
+        <p class="sub">¥609.29 trillion (Cabinet Office first release). IMF WEO (Oct 2026) puts the dollar figure at $4.19 trillion — the difference is the exchange-rate conversion, not different yen GDP.</p>
+        <p class="src"><b>2024</b> · World Bank WDI; Cabinet Office</p>
+      </div>
+      <div class="card">
+        <p class="label">Real GDP growth</p>
+        <p class="value">+0.1%</p>
+        <p class="sub">Annual real growth. World Bank: 0.10%; Cabinet Office first release: +0.1%.</p>
+        <p class="src"><b>2024</b> · World Bank WDI; Cabinet Office</p>
+      </div>
+      <div class="card">
+        <p class="label">GDP per capita</p>
+        <p class="value">$32,465</p>
+        <p class="sub">$52,364 at purchasing-power parity (PPP). IMF: ~$33,960.</p>
+        <p class="src"><b>2024</b> · World Bank WDI</p>
+      </div>
+      <div class="card">
+        <p class="label">Unemployment rate</p>
+        <p class="value">2.5%</p>
+        <p class="sub">2024 annual average; 1.76 million unemployed; lowest since 2019. Monthly seasonally adjusted rates ranged 2.4–2.7% (Dec 2024: 2.4%).</p>
+        <p class="src"><b>2024</b> · Statistics Bureau of Japan, Labour Force Survey</p>
+      </div>
+      <div class="card">
+        <p class="label">Relative poverty rate</p>
+        <p class="value">15.4%</p>
+        <p class="sub">Threshold ¥1.27 million/yr equivalised disposable income (50% of median); child poverty 11.5%. Japan has no official absolute poverty line.</p>
+        <p class="src"><b>Income year 2021</b> · MHLW, Comprehensive Survey of Living Conditions 2022 (published 2023)</p>
+      </div>
+      <div class="card">
+        <p class="label">Inflation (CPI, all items)</p>
+        <p class="value">+2.7%</p>
+        <p class="sub">Annual average; index 108.5 (2020=100). Core (less fresh food) +2.5%, core-core (less fresh food and energy) +2.4%.</p>
+        <p class="src"><b>2024</b> · Statistics Bureau of Japan, CPI Annual Report</p>
+      </div>
+    </div>
+
+    <div class="note">
+      <p><b>A note on the yen GDP figure.</b> The Cabinet Office's first annual release (Feb 2025) gave nominal GDP of ¥609.29 trillion for calendar 2024. Later annual revisions raised the yen figure (one later compilation shows ¥636.9 trillion). The yen figure is vintage-sensitive — it is not presented here as final.</p>
+    </div>
+
+    <section class="panel" aria-labelledby="sectors-h">
+      <h2 id="sectors-h">GDP by sector, 2024</h2>
+      <div class="chart" id="gdp-donut"></div>
+      <p class="chart-note">Source: World Bank WDI, value added by sector (% of GDP), 2024. The three shares sum to 99.2%; the remaining ~0.8% is taxes less subsidies on products, shown as the residual slice — the shares are not rescaled to 100%. Manufacturing is 18.8% of GDP, a subset of industry.</p>
+      <div class="table-wrap">
+        <table>
+          <caption>Value added by sector, % of GDP, 2024</caption>
+          <thead>
+            <tr><th scope="col">Sector</th><th scope="col" class="num">Share of GDP</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Services (tertiary)</td><td class="num">71.4%</td></tr>
+            <tr><td>Industry (secondary)</td><td class="num">26.8%</td></tr>
+            <tr><td>Agriculture, forestry &amp; fishing (primary)</td><td class="num">1.0%</td></tr>
+            <tr><td>Manufacturing — subset of industry (memo)</td><td class="num">18.8%</td></tr>
+            <tr><td>Taxes less subsidies on products (residual)</td><td class="num">~0.8%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="fineprint">Source: World Bank WDI, 2024. One other compilation (Statista) reports a different split (industry 24.4%, services 74.7%) because it uses a different sector definition; the World Bank split is used here and the two are not mixed.</p>
+    </section>
+
+    <section aria-labelledby="trade-h">
+      <h2 id="trade-h">Trade, 2024</h2>
+      <div class="cards">
+        <div class="card">
+          <p class="label">Exports of goods (customs)</p>
+          <p class="value">¥107.912 tn</p>
+          <p class="sub">+6.2% on 2023 — a record high. In World Bank merchandise terms: $707.0 billion.</p>
+          <p class="src"><b>2024</b> · Ministry of Finance, Trade Statistics of Japan; World Bank WDI</p>
+        </div>
+        <div class="card">
+          <p class="label">Imports of goods (customs)</p>
+          <p class="value">¥112.424 tn</p>
+          <p class="sub">+1.8% on 2023. In World Bank merchandise terms: $743.5 billion.</p>
+          <p class="src"><b>2024</b> · Ministry of Finance, Trade Statistics of Japan; World Bank WDI</p>
+        </div>
+        <div class="card">
+          <p class="label">Goods trade balance</p>
+          <p class="value red">−¥5.3325 tn</p>
+          <p class="sub">Deficit for the 4th straight year. In World Bank merchandise terms: −$36.5 billion.</p>
+          <p class="src"><b>2024</b> · Ministry of Finance, Trade Statistics of Japan; World Bank WDI</p>
+        </div>
+        <div class="card">
+          <p class="label">Exports, goods &amp; services</p>
+          <p class="value">$921.0 bn</p>
+          <p class="sub">22.0% of GDP. Imports of goods &amp; services: $958.4 billion.</p>
+          <p class="src"><b>2024</b> · World Bank WDI</p>
+        </div>
+      </div>
+      <div class="note">
+        <p><b>Two trade series, shown side by side.</b> The Ministry of Finance customs figures (goods only, customs valuation, in yen) and the World Bank merchandise figures (goods, in US dollars) differ by coverage and valuation — both are shown, with the definition stated. Average exchange rate used by MOF in 2024: ¥150.97 per US$.</p>
+      </div>
+
+      <h3>Top export markets, 2024</h3>
+      <div class="table-wrap">
+        <table>
+          <caption>Export markets (goods, customs basis)</caption>
+          <thead>
+            <tr><th scope="col">Rank</th><th scope="col">Market</th><th scope="col">Value</th><th scope="col" class="num">Share of goods exports</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td>United States</td><td>$144.2 billion (¥21.30 trillion, +5.1% YoY)</td><td class="num">19.0%</td></tr>
+            <tr><td>2</td><td>China</td><td>$137.6 billion</td><td class="num">18.1%</td></tr>
+            <tr><td>3</td><td>South Korea</td><td>about $44 billion</td><td class="num">6.2%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="fineprint">Source: Ministry of Finance, Trade Statistics, 2024. China is also Japan's largest source of imports (about $165 billion; aggregators differ, so only the ranking is quoted).</p>
+
+      <h3>Top export goods, 2024</h3>
+      <div class="table-wrap">
+        <table>
+          <caption>Product groups, share of goods exports</caption>
+          <thead>
+            <tr><th scope="col">Product group</th><th scope="col" class="num">Share of goods exports</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Vehicles and parts</td><td class="num">21.7%</td></tr>
+            <tr><td>Machinery and computers</td><td class="num">19.1%</td></tr>
+            <tr><td>Electrical machinery and electronics</td><td class="num">18.5%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="fineprint">Source: customs-based shares, 2024. Largest single export category by value: automobiles, ¥10.85 trillion (~$73 billion, +5% YoY).</p>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p><strong>Nihon Numbers</strong> is an independent reference site, not affiliated with the Statistics Bureau of Japan, e-Stat, or any government agency.</p>
+    <p>Figures verified 28 November 2026 against the sources named beside each figure.</p>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script src="charts.js"></script>
+<script>
+  donutChart("gdp-donut", GDP_SECTORS, { label: "Donut chart: services 71.4%, industry 26.8%, agriculture 1.0% of GDP in 2024" });
+</script>
+</body>
+</html>

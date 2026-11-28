@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Population — Nihon Numbers</title>
+<meta name="description" content="Japan's population: prefectures, age structure, trend, births, deaths and fertility — all sourced.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <div class="brand">
+      <span class="mark" aria-hidden="true">日</span>
+      <h1>Nihon Numbers</h1>
+      <p class="tagline">Japan in numbers — verified, sourced, plainly stated</p>
+    </div>
+    <nav class="main-nav" aria-label="Main navigation">
+      <ul>
+        <li><a href="index.html">Overview</a></li>
+        <li><a href="population.html" aria-current="page">Population</a></li>
+        <li><a href="economy.html">Economy</a></li>
+        <li><a href="prefectures.html">Prefectures</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <h1 class="page-title">Population</h1>
+    <p class="lede">Japan's population is shrinking: down 550,000 in the year to 1 October 2024, the 14th consecutive annual decrease. Births fell below 700,000 for the first time since records began in 1899, while deaths reached a postwar high.</p>
+
+    <div class="cards">
+      <div class="card">
+        <p class="label">Total population</p>
+        <p class="value">123,802,000</p>
+        <p class="sub">123.802 million. Change on 2023: −550,000 (−0.44%).</p>
+        <p class="src"><b>1 Oct 2024</b> · Statistics Bureau of Japan, Current Population Estimates</p>
+      </div>
+      <div class="card">
+        <p class="label">Women / men</p>
+        <p class="value">63.57m / 60.23m</p>
+        <p class="sub">63,569,000 women and 60,233,000 men.</p>
+        <p class="src"><b>1 Oct 2024</b> · Statistics Bureau of Japan, Current Population Estimates</p>
+      </div>
+      <div class="card">
+        <p class="label">Latest census count</p>
+        <p class="value">123,049,524</p>
+        <p class="sub">Preliminary count, 2025 Population Census — final results may revise it.</p>
+        <p class="src"><b>1 Oct 2025</b> · Statistics Bureau of Japan, 2025 Population Census preliminary counts (released 29 May 2026)</p>
+      </div>
+    </div>
+
+    <section class="panel" aria-labelledby="trend-h">
+      <h2 id="trend-h">Population trend, 2015–2024</h2>
+      <div class="chart" id="pop-trend-chart"></div>
+      <p class="chart-note">Source: World Bank, World Development Indicators (SP.POP.TOTL, mid-year). One consistent series for the whole decade. The Statistics Bureau's 1-October series for the same years: 2019: 126,555,000; 2020: 126,146,099 (census); 2021: 125,502,000; 2022: 124,947,000; 2023: 124,352,000; 2024: 123,802,000 — the two series differ by reference date and revision vintage and are never mixed.</p>
+    </section>
+
+    <section class="panel" aria-labelledby="age-h">
+      <h2 id="age-h">Age structure</h2>
+      <div class="chart" id="age-chart"></div>
+      <p class="chart-note">Source: Statistics Bureau of Japan, Current Population Estimates, 1 Oct 2024. Ages 0–14: 13,830,000 (11.2%). Ages 15–64: 73,728,000 (59.6%). Ages 65+: 36,243,000 (29.3%).</p>
+    </section>
+
+    <section aria-labelledby="vital-h">
+      <h2 id="vital-h">Births, deaths &amp; fertility</h2>
+      <div class="cards">
+        <div class="card">
+          <p class="label">Total fertility rate</p>
+          <p class="value">1.15</p>
+          <p class="sub">Record low; down from 1.20 in 2023.</p>
+          <p class="src"><b>2024</b> · MHLW, Vital Statistics 2024</p>
+        </div>
+        <div class="card">
+          <p class="label">Live births</p>
+          <p class="value">686,061</p>
+          <p class="sub">First year below 700,000 since records began in 1899; −5.7% on 2023. Preliminary count; confirmed count 686,173.</p>
+          <p class="src"><b>2024</b> · MHLW, Vital Statistics 2024</p>
+        </div>
+        <div class="card">
+          <p class="label">Deaths</p>
+          <p class="value">1,605,298</p>
+          <p class="sub">Highest in the postwar period. Preliminary count; confirmed count 1,605,378.</p>
+          <p class="src"><b>2024</b> · MHLW, Vital Statistics 2024</p>
+        </div>
+        <div class="card">
+          <p class="label">Natural decrease</p>
+          <p class="value red">919,237</p>
+          <p class="sub">Deaths minus births — a record, and the 18th straight year of natural decrease.</p>
+          <p class="src"><b>2024</b> · MHLW, Vital Statistics 2024</p>
+        </div>
+        <div class="card">
+          <p class="label">Marriages</p>
+          <p class="value">485,063</p>
+          <p class="sub">Up 10,322 on 2023 — the first rise in 2 years.</p>
+          <p class="src"><b>2024</b> · MHLW, Vital Statistics 2024</p>
+        </div>
+      </div>
+      <div class="note">
+        <p><b>Coverage note.</b> The births and deaths figures cover Japanese nationals in Japan only; babies born to foreign nationals are excluded. Preliminary and confirmed counts are both given where they differ — one pair is never mixed with the other.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="top-pref-h">
+      <h2 id="top-pref-h">Largest prefectures</h2>
+      <p>The five largest prefectures hold 37.9% of the national population. Only Tokyo (+92,000) and Saitama (+1,000) grew in 2024; the other 45 prefectures declined, with Akita falling fastest. See the <a href="prefectures.html">full table of all 47 prefectures →</a></p>
+      <div class="table-wrap">
+        <table>
+          <caption>Largest prefectures by population, 1 Oct 2024</caption>
+          <thead>
+            <tr><th scope="col">Prefecture</th><th scope="col" class="num">Population</th><th scope="col" class="num">Area (km²)</th><th scope="col" class="num">Density / km²</th></tr>
+          </thead>
+          <tbody id="top-pref-body"></tbody>
+        </table>
+      </div>
+      <p class="fineprint">Population: Statistics Bureau of Japan, Current Population Estimates, 1 Oct 2024. Area: Geospatial Information Authority of Japan (GSI). Density computed as population ÷ area.</p>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p><strong>Nihon Numbers</strong> is an independent reference site, not affiliated with the Statistics Bureau of Japan, e-Stat, or any government agency.</p>
+    <p>Figures verified 28 November 2026 against the sources named beside each figure.</p>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script src="charts.js"></script>
+<script>
+  lineChart("pop-trend-chart", POP_TREND, { label: "Line chart: Japan's population fell from 127.1 million in 2015 to 124.0 million in 2024" });
+  ageBarChart("age-chart", AGE_STRUCTURE, { label: "Bar chart: ages 0 to 14, 11.2%; ages 15 to 64, 59.6%; ages 65 and over, 29.3%" });
+
+  var body = document.getElementById("top-pref-body");
+  PREFECTURES.slice(0, 10).forEach(function (p) {
+    var tr = document.createElement("tr");
+    tr.innerHTML = "<td>" + p.name + "</td>" +
+      "<td class='num'>" + fmt(p.pop) + "</td>" +
+      "<td class='num'>" + fmt(p.area) + "</td>" +
+      "<td class='num'>" + density(p).toLocaleString("en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + "</td>";
+    body.appendChild(tr);
+  });
+</script>
+</body>
+</html>

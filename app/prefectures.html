@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prefectures — Nihon Numbers</title>
+<meta name="description" content="All 47 Japanese prefectures: population, area and density in a sortable, searchable table.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <div class="brand">
+      <span class="mark" aria-hidden="true">日</span>
+      <h1>Nihon Numbers</h1>
+      <p class="tagline">Japan in numbers — verified, sourced, plainly stated</p>
+    </div>
+    <nav class="main-nav" aria-label="Main navigation">
+      <ul>
+        <li><a href="index.html">Overview</a></li>
+        <li><a href="population.html">Population</a></li>
+        <li><a href="economy.html">Economy</a></li>
+        <li><a href="prefectures.html" aria-current="page">Prefectures</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <h1 class="page-title">All 47 prefectures</h1>
+    <p class="lede">Population, area and density for every prefecture. Click a column heading to sort; type in the search box to filter. Tokyo alone holds 14.2 million people — more than the 11 smallest prefectures combined.</p>
+
+    <section class="panel" aria-labelledby="top10-h">
+      <h2 id="top10-h">Top 10 prefectures by population</h2>
+      <div class="chart" id="top10-chart"></div>
+      <p class="chart-note">Population, 1 Oct 2024. Source: Statistics Bureau of Japan, Current Population Estimates.</p>
+    </section>
+
+    <section aria-labelledby="table-h">
+      <h2 id="table-h">Full table</h2>
+      <div class="search-row">
+        <label for="pref-search">Search prefectures</label>
+        <input type="search" id="pref-search" placeholder="e.g. Hokkaido, Kyoto…" autocomplete="off">
+        <span class="count" id="pref-count"></span>
+      </div>
+      <div class="table-wrap">
+        <table id="pref-table">
+          <caption>Prefectures of Japan — population, area, density</caption>
+          <thead><tr></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="fineprint">Population: Statistics Bureau of Japan, Current Population Estimates, 1 Oct 2024 (rounded to the nearest 10,000 in the source). Area: Geospatial Information Authority of Japan (GSI). Density computed as population ÷ area, to 1 decimal place.</p>
+    </section>
+
+    <section aria-labelledby="notes-h">
+      <h2 id="notes-h">What the table shows</h2>
+      <ul class="tight" id="pref-notes"></ul>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p><strong>Nihon Numbers</strong> is an independent reference site, not affiliated with the Statistics Bureau of Japan, e-Stat, or any government agency.</p>
+    <p>Figures verified 28 November 2026 against the sources named beside each figure.</p>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script src="charts.js"></script>
+<script>
+  var top10 = PREFECTURES.slice(0, 10).map(function (p) {
+    return { label: p.name, value: p.pop, display: fmt(p.pop) };
+  });
+  hbarChart("top10-chart", top10, { label: "Horizontal bar chart: Tokyo 14,178,000 down to Shizuoka 3,527,000", color: "#1f3a5f" });
+
+  var rows = PREFECTURES.map(function (p, i) {
+    return [i + 1, p.name, p.pop, p.area, density(p)];
+  });
+  makeTable("pref-table", "pref-search", rows, [
+    { label: "#", numeric: true },
+    { label: "Prefecture" },
+    { label: "Population", numeric: true, fmt: function (v) { return fmt(v); } },
+    { label: "Area (km²)", numeric: true, fmt: function (v) { return fmt(v); } },
+    { label: "Density / km²", numeric: true, fmt: function (v) { return v.toLocaleString("en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 }); } }
+  ]);
+
+  // live row count
+  var search = document.getElementById("pref-search");
+  var count = document.getElementById("pref-count");
+  function updateCount() {
+    var n = document.querySelectorAll("#pref-table tbody tr").length;
+    var first = document.querySelector("#pref-table tbody tr td");
+    var empty = first && first.textContent.indexOf("No prefectures") === 0;
+    count.textContent = empty ? "0 of 47 prefectures" : n + " of 47 prefectures";
+  }
+  search.addEventListener("input", updateCount);
+  document.querySelectorAll("#pref-table .sort-btn").forEach(function (b) {
+    b.addEventListener("click", function () { setTimeout(updateCount, 0); });
+  });
+  updateCount();
+
+  var notes = document.getElementById("pref-notes");
+  PREF_NOTES.forEach(function (n) {
+    var li = document.createElement("li");
+    li.textContent = n;
+    notes.appendChild(li);
+  });
+</script>
+</body>
+</html>
