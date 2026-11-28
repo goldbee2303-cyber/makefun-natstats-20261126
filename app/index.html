@@ -9,24 +9,31 @@
 </head>
 <body>
 <header class="site-header">
-  <div class="wrap">
+  <div class="wrap header-wrap">
     <div class="brand">
       <span class="mark" aria-hidden="true">日</span>
       <h1>Nihon Numbers</h1>
       <span class="badge">Verified 2024</span>
     </div>
+    <div class="header-search">
+      <label class="visually-hidden" for="site-search">Search the site</label>
+      <input type="search" id="site-search" placeholder="Search prefectures, indicators…" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="site-search-results" aria-autocomplete="list">
+      <div class="search-results" id="site-search-results" role="listbox" aria-label="Search results" hidden></div>
+    </div>
     <nav class="main-nav" aria-label="Main navigation">
       <ul>
-        <li><a href="index.html" aria-current="page">Overview</a></li>
-        <li><a href="population.html">Population</a></li>
-        <li><a href="economy.html">Economy</a></li>
-        <li><a href="prefectures.html">Prefectures</a></li>
+        <li><a href="#/" aria-current="page">Overview</a></li>
+        <li><a href="#/population">Population</a></li>
+        <li><a href="#/economy">Economy</a></li>
+        <li><a href="#/prefectures">Prefectures</a></li>
       </ul>
     </nav>
   </div>
 </header>
 
 <main>
+  <section class="view" id="view-overview" aria-label="Overview">
+
   <div class="wrap">
     <h1 class="page-title">Japan at a glance</h1>
     <p class="lede">Capital Tokyo · Currency: yen (JPY) · Constitutional monarchy · Pop. rank 11th–12th.</p>
@@ -36,8 +43,8 @@
     </section>
     <p class="vintage-note"><b>Vintage note:</b> GDP uses the current World Bank vintage (Nov 2026) — $4.19tn, $33,797 per capita (first release: $4.02tn, $32,465). Poverty has no annual series.</p>
 
-    <section class="panel compact" aria-labelledby="map-h">
-      <h2 id="map-h">Where people live — density by prefecture, 2024 <span class="badge">2024</span></h2>
+    <section class="panel compact" aria-labelledby="ov-map-h">
+      <h2 id="ov-map-h">Where people live — density by prefecture, 2024 <span class="badge">2024</span></h2>
       <div class="map-layout">
         <div class="map-wrap" id="overview-map"></div>
         <div class="map-side">
@@ -50,7 +57,7 @@
             <li><b>Saitama</b> — 1,930.6 people/km²</li>
             <li><b>Aichi</b> — 1,442.1 people/km²</li>
           </ol>
-          <p><a href="prefectures.html">All 47 prefectures — map, sortable table →</a></p>
+          <p><a href="#/prefectures">All 47 prefectures — map, sortable table →</a></p>
           <p class="chart-note">Boundaries: Natural Earth 10m admin-1 (via GISGP), public domain. Population: Statistics Bureau of Japan, 1 Oct 2024; area: Geospatial Information Authority of Japan (GSI). Density computed as population ÷ area.</p>
         </div>
       </div>
@@ -75,22 +82,22 @@
       <p class="src-line">Age structure, 1 Oct 2024 · Source: Statistics Bureau of Japan, Current Population Estimates.</p>
     </section>
 
-    <section class="panel compact" aria-labelledby="pop-trend-h">
-      <h2 id="pop-trend-h">Population trend, 2015–2024 <span class="badge">2015–2024</span></h2>
-      <div class="chart" id="pop-trend-chart"></div>
+    <section class="panel compact" aria-labelledby="ov-pop-trend-h">
+      <h2 id="ov-pop-trend-h">Population trend, 2015–2024 <span class="badge">2015–2024</span></h2>
+      <div class="chart" id="ov-pop-trend-chart"></div>
       <p class="chart-note">Source: World Bank, World Development Indicators (SP.POP.TOTL, mid-year) — one consistent 10-year series. It differs slightly from the Statistics Bureau's 1-October estimates (2024: 123,975,371 vs 123,802,000) by reference date and revision vintage; the two series are never mixed.</p>
     </section>
 
     <div class="grid-2">
-      <section class="panel compact" aria-labelledby="gdp-sector-h">
-        <h2 id="gdp-sector-h">GDP by sector, 2024 <span class="badge">2024</span></h2>
-        <div class="chart" id="gdp-donut"></div>
+      <section class="panel compact" aria-labelledby="ov-gdp-sector-h">
+        <h2 id="ov-gdp-sector-h">GDP by sector, 2024 <span class="badge">2024</span></h2>
+        <div class="chart" id="ov-gdp-donut"></div>
         <p class="chart-note">Source: World Bank WDI, value added by sector (% of GDP), 2024. Shares sum to 99.2%; the residual ~0.8% is taxes less subsidies. Manufacturing (18.8%) is a subset of industry.</p>
       </section>
 
-      <section class="panel compact" aria-labelledby="age-h">
-        <h2 id="age-h">Age structure, 1 Oct 2024 <span class="badge">2024</span></h2>
-        <div class="chart" id="age-chart"></div>
+      <section class="panel compact" aria-labelledby="ov-age-h">
+        <h2 id="ov-age-h">Age structure, 1 Oct 2024 <span class="badge">2024</span></h2>
+        <div class="chart" id="ov-age-chart"></div>
         <p class="chart-note">Source: Statistics Bureau of Japan, Current Population Estimates. 29.3% of the population is aged 65 or older; 11.2% is under 15.</p>
       </section>
     </div>
@@ -129,11 +136,399 @@
           <p class="src"><b>2024</b> · Geospatial Information Authority of Japan (GSI), 2024 National Area Survey; World Bank WDI</p>
         </div>
       </div>
-      <p><a href="population.html">Population — prefectures, age structure, births &amp; deaths →</a></p>
-      <p><a href="economy.html">Economy — GDP, growth, sectors &amp; trade →</a></p>
-      <p><a href="prefectures.html">All 47 prefectures — sortable, searchable table →</a></p>
+      <p><a href="#/population">Population — prefectures, age structure, births &amp; deaths →</a></p>
+      <p><a href="#/economy">Economy — GDP, growth, sectors &amp; trade →</a></p>
+      <p><a href="#/prefectures">All 47 prefectures — sortable, searchable table →</a></p>
     </section>
   </div>
+  </section>
+  <section class="view" id="view-population" aria-label="Population">
+
+  <div class="wrap">
+    <h1 class="page-title">Population</h1>
+    <p class="lede">Japan's population is shrinking: down 550,000 in the year to 1 October 2024, the 14th consecutive annual decrease. Births fell below 700,000 for the first time since records began in 1899, while deaths reached a postwar high.</p>
+
+    <div class="cards bento">
+      <div class="card hero">
+        <p class="label">Total population</p>
+        <p class="value-row"><span class="value">123,802,000</span><span class="delta" id="delta-pop"></span></p>
+        <div class="spark" id="spark-pop"></div>
+        <p class="spark-range">127.1m → 124.0m · 2015–2024 (World Bank series)</p>
+        <p class="sub">Change on 2023: −550,000 (−0.44%).</p>
+        <p class="src"><b>1 Oct 2024</b> · Statistics Bureau of Japan, Current Population Estimates</p>
+      </div>
+      <div class="card">
+        <p class="label">Women / men</p>
+        <p class="value-row"><span class="value">63.57m <span class="unit">women</span></span></p>
+        <div class="mini-bars">
+          <div class="mini-bar-row"><span class="mb-label">Women</span><span class="mb-track"><span class="mb-fill" style="width:100%"></span></span><span class="mb-val">63.57m</span></div>
+          <div class="mini-bar-row"><span class="mb-label">Men</span><span class="mb-track"><span class="mb-fill soft" style="width:94.8%"></span></span><span class="mb-val">60.23m</span></div>
+        </div>
+        <p class="sub">Women 51.3% · men 48.7%.</p>
+        <p class="src"><b>1 Oct 2024</b> · Statistics Bureau of Japan, Current Population Estimates</p>
+      </div>
+      <div class="card">
+        <p class="label">Latest census count</p>
+        <p class="value-row"><span class="value">123,049,524</span></p>
+        <p class="sub">2025 census, preliminary.</p>
+        <p class="src"><b>1 Oct 2025</b> · Statistics Bureau of Japan, 2025 Population Census preliminary counts (released 29 May 2026)</p>
+      </div>
+    </div>
+
+    <section class="panel" aria-labelledby="trend-h">
+      <h2 id="trend-h">Population trend, 2015–2024 <span class="badge">2015–2024</span></h2>
+      <div class="chart" id="pop-pop-trend-chart"></div>
+      <p class="chart-note">Source: World Bank, World Development Indicators (SP.POP.TOTL, mid-year). One consistent series for the whole decade. The Statistics Bureau's 1-October series for the same years: 2019: 126,555,000; 2020: 126,146,099 (census); 2021: 125,502,000; 2022: 124,947,000; 2023: 124,352,000; 2024: 123,802,000 — the two series differ by reference date and revision vintage and are never mixed.</p>
+    </section>
+
+    <div class="grid-2">
+      <section class="panel compact" aria-labelledby="births-deaths-h">
+        <h2 id="births-deaths-h">Live births vs deaths, 2015–2024 <span class="badge">2015–2024</span></h2>
+        <div class="chart" id="births-deaths-chart"></div>
+        <p class="chart-note">Japanese nationals in Japan only. 2015–2023 confirmed counts; 2024 preliminary (686,061 births; 1,605,298 deaths). Confirmed 2024 counts: 686,173 births; 1,605,378 deaths. Natural change widened every year: −284,789 in 2015 to −919,237 in 2024. Source: MHLW, Vital Statistics.</p>
+      </section>
+
+      <section class="panel compact" aria-labelledby="tfr-h">
+        <h2 id="tfr-h">Total fertility rate, 2015–2024</h2>
+        <div class="chart" id="tfr-chart"></div>
+        <p class="chart-note">Average number of children a woman would have at the year's age-specific birth rates. Fell every year shown; 2024 (1.15) is the record low. Replacement level is ~2.07. Source: MHLW, Vital Statistics.</p>
+      </section>
+    </div>
+
+    <div class="grid-2">
+      <section class="panel compact" aria-labelledby="life-h">
+        <h2 id="life-h">Life expectancy at birth, 2024</h2>
+        <div class="chart" id="life-chart"></div>
+        <p class="chart-note">Women: 87.13 years — world #1 for women, 40th straight year. Men: 81.09 years (world #6). Both sexes: 84.04 years. Source: MHLW, Abridged Life Tables 2024.</p>
+      </section>
+
+      <section class="panel compact" aria-labelledby="edu-h">
+        <h2 id="edu-h">Tertiary attainment vs OECD average, 2024</h2>
+        <div class="chart" id="edu-chart"></div>
+        <p class="chart-note">Share of each age group holding a tertiary qualification. Japan does not publish a literacy rate, so tertiary attainment is the education headline. Source: OECD, Education at a Glance 2025.</p>
+      </section>
+    </div>
+
+    <section class="panel" aria-labelledby="pop-age-h">
+      <h2 id="pop-age-h">Age structure</h2>
+      <div class="chart" id="pop-age-chart"></div>
+      <p class="chart-note">Source: Statistics Bureau of Japan, Current Population Estimates, 1 Oct 2024. Ages 0–14: 13,830,000 (11.2%). Ages 15–64: 73,728,000 (59.6%). Ages 65+: 36,243,000 (29.3%).</p>
+    </section>
+
+    <section aria-labelledby="vital-h">
+      <h2 id="vital-h">Births, deaths &amp; fertility</h2>
+      <div class="cards bento">
+        <div class="card hero">
+          <p class="label">Total fertility rate</p>
+          <p class="value-row"><span class="value">1.15</span><span class="delta" id="delta-tfr"></span></p>
+          <div class="spark" id="spark-tfr"></div>
+          <p class="spark-range">1.45 → 1.15 · 2015–2024</p>
+          <p class="sub">Record low; down from 1.20 in 2023.</p>
+          <p class="src"><b>2024</b> · MHLW, Vital Statistics 2024</p>
+        </div>
+        <div class="card hero">
+          <p class="label">Live births</p>
+          <p class="value-row"><span class="value">686,061</span><span class="delta" id="delta-births"></span></p>
+          <div class="spark" id="spark-births"></div>
+          <p class="spark-range">1.01m → 0.69m · 2015–2024</p>
+          <p class="sub">First below 700,000 since 1899; −5.7% on 2023.</p>
+          <p class="src"><b>2024</b> · MHLW, Vital Statistics 2024</p>
+        </div>
+        <div class="card hero">
+          <p class="label">Deaths</p>
+          <p class="value-row"><span class="value">1,605,298</span><span class="delta" id="delta-deaths"></span></p>
+          <div class="spark" id="spark-deaths"></div>
+          <p class="spark-range">1.29m → 1.61m · 2015–2024</p>
+          <p class="sub">Highest in the postwar period.</p>
+          <p class="src"><b>2024</b> · MHLW, Vital Statistics 2024</p>
+        </div>
+        <div class="card">
+          <p class="label">Natural decrease</p>
+          <p class="value-row"><span class="value red">919,237</span><span class="delta" id="delta-natural"></span></p>
+          <div class="spark" id="spark-natural"></div>
+          <p class="spark-range">−285k → −919k · 2015–2024</p>
+          <p class="sub">Record · 18th straight year.</p>
+          <p class="src"><b>2024</b> · MHLW, Vital Statistics 2024</p>
+        </div>
+        <div class="card">
+          <p class="label">Marriages</p>
+          <p class="value-row"><span class="value">485,063</span></p>
+          <p class="sub">First rise in 2 years.</p>
+          <p class="src"><b>2024</b> · MHLW, Vital Statistics 2024</p>
+        </div>
+      </div>
+      <div class="note">
+        <p><b>Coverage note.</b> The births and deaths figures cover Japanese nationals in Japan only; babies born to foreign nationals are excluded. Preliminary and confirmed counts are both given where they differ — one pair is never mixed with the other.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="top-pref-h">
+      <h2 id="top-pref-h">Largest prefectures</h2>
+      <p>The five largest prefectures hold 37.9% of the national population. Only Tokyo (+92,000) and Saitama (+1,000) grew in 2024; the other 45 prefectures declined, with Akita falling fastest. See the <a href="#/prefectures">full table of all 47 prefectures →</a></p>
+      <div class="table-wrap">
+        <table>
+          <caption>Largest prefectures by population, 1 Oct 2024</caption>
+          <thead>
+            <tr><th scope="col">Prefecture</th><th scope="col" class="num">Population</th><th scope="col" class="num">Area (km²)</th><th scope="col" class="num">Density / km²</th></tr>
+          </thead>
+          <tbody id="top-pref-body"></tbody>
+        </table>
+      </div>
+      <p class="fineprint">Population: Statistics Bureau of Japan, Current Population Estimates, 1 Oct 2024. Area: Geospatial Information Authority of Japan (GSI). Density computed as population ÷ area.</p>
+    </section>
+  </div>
+  </section>
+  <section class="view" id="view-economy" aria-label="Economy">
+
+  <div class="wrap">
+    <h1 class="page-title">Economy</h1>
+    <p class="lede">Japan is the world's fourth-largest economy. Real growth was −0.2% in 2024; goods exports hit a record high, but the trade deficit ran for a fourth straight year.</p>
+
+    <div class="cards bento">
+      <div class="card hero">
+        <p class="label">GDP, nominal</p>
+        <p class="value-row"><span class="value">$4.19 trillion</span><span class="delta" id="eco-delta-gdp"></span></p>
+        <div class="spark" id="eco-spark-gdp"></div>
+        <p class="spark-range">$4.53tn → $4.19tn · 2015–2024</p>
+        <p class="sub">¥609.29tn in yen — Cabinet Office first release.</p>
+        <p class="src"><b>2024</b> · World Bank WDI, current vintage; Cabinet Office</p>
+      </div>
+      <div class="card hero">
+        <p class="label">Real GDP growth</p>
+        <p class="value-row"><span class="value red">−0.2%</span><span class="delta" id="eco-delta-growth"></span></p>
+        <div class="spark" id="eco-spark-growth"></div>
+        <p class="spark-range">+1.8% → −0.2% · 2015–2024</p>
+        <p class="sub">Current vintage · first release +0.1%.</p>
+        <p class="src"><b>2024</b> · World Bank WDI</p>
+      </div>
+      <div class="card">
+        <p class="label">GDP per capita</p>
+        <p class="value-row"><span class="value">$33,797</span><span class="delta" id="eco-delta-gdppc"></span></p>
+        <div class="spark" id="eco-spark-gdppc"></div>
+        <p class="spark-range">$35,665 → $33,797 · 2015–2024</p>
+        <p class="sub">$52,364 at PPP.</p>
+        <p class="src"><b>2024</b> · World Bank WDI, current vintage</p>
+      </div>
+      <div class="card">
+        <p class="label">Unemployment rate</p>
+        <p class="value-row"><span class="value">2.5%</span><span class="delta" id="eco-delta-unemp"></span></p>
+        <div class="spark" id="eco-spark-unemp"></div>
+        <p class="spark-range">3.4% → 2.5% · 2015–2024</p>
+        <p class="sub">Annual average · 1.76m jobless.</p>
+        <p class="src"><b>2024</b> · Statistics Bureau of Japan, Labour Force Survey</p>
+      </div>
+      <div class="card">
+        <p class="label">Relative poverty rate</p>
+        <p class="value-row"><span class="value">15.0%</span><span class="delta" id="eco-delta-poverty"></span></p>
+        <div class="spark" id="eco-spark-poverty"></div>
+        <p class="spark-range">16.1% → 15.0% · survey years</p>
+        <p class="sub">¥1.38m/yr · child 11.0%.</p>
+        <p class="src"><b>Income year 2024</b> · MHLW, Comprehensive Survey of Living Conditions 2025</p>
+      </div>
+      <div class="card">
+        <p class="label">Inflation (CPI, all items)</p>
+        <p class="value-row"><span class="value">+2.7%</span><span class="delta" id="eco-delta-cpi"></span></p>
+        <div class="spark" id="eco-spark-cpi"></div>
+        <p class="spark-range">+0.8% → +2.7% · 2015–2024</p>
+        <p class="sub">Index 108.5 (2020=100).</p>
+        <p class="src"><b>2024</b> · Statistics Bureau of Japan, CPI Annual Report</p>
+      </div>
+    </div>
+    <p class="vintage-note"><b>Vintage note:</b> GDP figures use the current World Bank vintage (November 2026) — $4.19 trillion and $33,797 per capita. The first-release vintage gave $4.02 trillion and $32,465. Real GDP growth 2024 is −0.2% on the current vintage (first release: +0.1%). Poverty is now 15.0% for income year 2024 (MHLW 2025 survey), replacing 15.4% for 2021.</p>
+
+    <div class="note">
+      <p><b>Yen GDP note:</b> ¥609.29tn is the Cabinet Office first release (Feb 2025); later revisions are higher.</p>
+    </div>
+
+    <div class="grid-2">
+      <section class="panel compact" aria-labelledby="gdp-growth-h">
+        <h2 id="gdp-growth-h">Real GDP growth, 2015–2024 <span class="badge">2015–2024</span></h2>
+        <div class="chart" id="gdp-growth-chart"></div>
+        <p class="chart-note">Annual % change in real GDP. 2020 (−4.3%): COVID trough; 2021 (+3.6%): rebound. Source: World Bank WDI, current vintage.</p>
+      </section>
+
+      <section class="panel compact" aria-labelledby="trade-series-h">
+        <h2 id="trade-series-h">Exports vs imports, 2015–2024 <span class="badge">2015–2024</span></h2>
+        <div class="chart" id="trade-series-chart"></div>
+        <p class="chart-note">Goods trade, ¥tn (exports FOB, imports CIF). Source: MOF via Statistical Handbook of Japan 2026, Table 11.1. Surplus years: 2016, 2017, 2020.</p>
+      </section>
+    </div>
+
+    <div class="grid-2">
+      <section class="panel compact" aria-labelledby="exp-goods-h">
+        <h2 id="exp-goods-h">Top export goods, 2024</h2>
+        <div class="chart" id="exp-goods-chart"></div>
+        <p class="chart-note">Share of goods exports. Largest single category: automobiles, ¥10.85tn (~$73bn, +5% YoY). Source: customs-based shares, 2024.</p>
+      </section>
+
+      <section class="panel compact" aria-labelledby="exp-markets-h">
+        <h2 id="exp-markets-h">Top export markets, 2024</h2>
+        <div class="chart" id="exp-markets-chart"></div>
+        <p class="chart-note">Export markets, goods, customs basis. Source: Ministry of Finance, Trade Statistics, 2024.</p>
+      </section>
+    </div>
+
+    <section class="panel compact" aria-labelledby="cpi-h">
+      <h2 id="cpi-h">CPI: headline, core, core-core, 2024</h2>
+      <div class="chart" id="cpi-chart"></div>
+      <p class="chart-note">Annual average change in the consumer price index. Headline = all items (index 108.5); core = less fresh food (107.9); core-core = less fresh food and energy (107.0); index 2020=100. Source: Statistics Bureau of Japan, CPI Annual Report 2024.</p>
+    </section>
+
+    <section class="panel" aria-labelledby="poverty-h">
+      <h2 id="poverty-h">Relative poverty, survey years, 2012–2024</h2>
+      <div class="chart" id="poverty-chart"></div>
+      <p class="chart-note">Share of people below 50% of median equivalised disposable income. The survey runs every 3 years, so there is no annual series — the five points above are the whole series, shown as-is with no interpolation. 2018 uses the new income standard (old standard: 15.4% overall, 13.5% child). Poverty lines: ¥1.27m/yr (2021), ¥1.38m/yr (2024). Single-parent households: 44.5% (2021), 44.7% (2024). Japan has no official absolute poverty line. Source: MHLW, Comprehensive Survey of Living Conditions.</p>
+    </section>
+
+    <section class="panel" aria-labelledby="sectors-h">
+      <h2 id="sectors-h">GDP by sector, 2024 <span class="badge">2024</span></h2>
+      <div class="chart" id="eco-gdp-donut"></div>
+      <p class="chart-note">Source: World Bank WDI, value added by sector (% of GDP), 2024. The three shares sum to 99.2%; the remaining ~0.8% is taxes less subsidies on products, shown as the residual slice — the shares are not rescaled to 100%. Manufacturing is 18.8% of GDP, a subset of industry.</p>
+      <div class="table-wrap">
+        <table>
+          <caption>Value added by sector, % of GDP, 2024</caption>
+          <thead>
+            <tr><th scope="col">Sector</th><th scope="col" class="num">Share of GDP</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Services (tertiary)</td><td class="num">71.4%</td></tr>
+            <tr><td>Industry (secondary)</td><td class="num">26.8%</td></tr>
+            <tr><td>Agriculture, forestry &amp; fishing (primary)</td><td class="num">1.0%</td></tr>
+            <tr><td>Manufacturing — subset of industry (memo)</td><td class="num">18.8%</td></tr>
+            <tr><td>Taxes less subsidies on products (residual)</td><td class="num">~0.8%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="fineprint">Source: World Bank WDI, 2024. One other compilation (Statista) reports a different split (industry 24.4%, services 74.7%) because it uses a different sector definition; the World Bank split is used here and the two are not mixed.</p>
+    </section>
+
+    <section aria-labelledby="trade-h">
+      <h2 id="trade-h">Trade, 2024</h2>
+      <div class="cards bento">
+        <div class="card">
+          <p class="label">Exports of goods (customs)</p>
+          <p class="value-row"><span class="value">¥107.088 tn</span><span class="delta" id="eco-delta-exports"></span></p>
+          <p class="sub">Record high · +6.2% on 2023.</p>
+          <p class="src"><b>2024</b> · Ministry of Finance, Trade Statistics; World Bank WDI</p>
+        </div>
+        <div class="card">
+          <p class="label">Imports of goods (customs)</p>
+          <p class="value-row"><span class="value">¥112.716 tn</span><span class="delta" id="eco-delta-imports"></span></p>
+          <p class="sub">+2.1% on 2023.</p>
+          <p class="src"><b>2024</b> · Ministry of Finance, Trade Statistics; World Bank WDI</p>
+        </div>
+        <div class="card">
+          <p class="label">Goods trade balance</p>
+          <p class="value-row"><span class="value red">−¥5.628 tn</span><span class="delta" id="eco-delta-balance"></span></p>
+          <p class="sub">Deficit, 4th straight year.</p>
+          <p class="src"><b>2024</b> · Ministry of Finance, Trade Statistics; World Bank WDI</p>
+        </div>
+        <div class="card">
+          <p class="label">Exports, goods &amp; services</p>
+          <p class="value-row"><span class="value">$921.0 bn</span></p>
+          <p class="sub">22.0% of GDP.</p>
+          <p class="src"><b>2024</b> · World Bank WDI</p>
+        </div>
+      </div>
+      <div class="note">
+        <p><b>Two trade series, shown side by side.</b> World Bank merchandise terms, 2024: exports $707.0 billion, imports $743.5 billion, balance −$36.5 billion. Imports of goods &amp; services (World Bank): $958.4 billion. The Ministry of Finance customs figures (goods only, customs valuation, in yen) and the World Bank merchandise figures (goods, in US dollars) differ by coverage and valuation — both are shown, with the definition stated. The 2024 yen figures are from the Statistical Handbook of Japan 2026, Table 11.1; the provisional January-2025 release gave slightly different totals (exports ¥107.912tn, imports ¥112.424tn, balance −¥5.3325tn). Average exchange rate used by MOF in 2024: ¥150.97 per US$.</p>
+      </div>
+
+      <h3>Top export markets, 2024</h3>
+      <div class="table-wrap">
+        <table>
+          <caption>Export markets (goods, customs basis)</caption>
+          <thead>
+            <tr><th scope="col">Rank</th><th scope="col">Market</th><th scope="col">Value</th><th scope="col" class="num">Share of goods exports</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td>United States</td><td>$144.2 billion (¥21.30 trillion, +5.1% YoY)</td><td class="num">19.0%</td></tr>
+            <tr><td>2</td><td>China</td><td>$137.6 billion</td><td class="num">18.1%</td></tr>
+            <tr><td>3</td><td>South Korea</td><td>about $44 billion</td><td class="num">6.2%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="fineprint">Source: Ministry of Finance, Trade Statistics, 2024. China is also Japan's largest source of imports (about $165 billion; aggregators differ, so only the ranking is quoted).</p>
+
+      <h3>Top export goods, 2024</h3>
+      <div class="table-wrap">
+        <table>
+          <caption>Product groups, share of goods exports</caption>
+          <thead>
+            <tr><th scope="col">Product group</th><th scope="col" class="num">Share of goods exports</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Vehicles and parts</td><td class="num">21.7%</td></tr>
+            <tr><td>Machinery and computers</td><td class="num">19.1%</td></tr>
+            <tr><td>Electrical machinery and electronics</td><td class="num">18.5%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="fineprint">Source: customs-based shares, 2024. Largest single export category by value: automobiles, ¥10.85 trillion (~$73 billion, +5% YoY).</p>
+    </section>
+  </div>
+  </section>
+  <section class="view" id="view-prefectures" aria-label="Prefectures">
+
+  <div class="wrap">
+    <h1 class="page-title">All 47 prefectures</h1>
+    <p class="lede">Population, area and density for every prefecture. Click a column heading to sort; type in the search box to filter. Tokyo alone holds 14.2 million people — more than the 11 smallest prefectures combined.</p>
+
+    <section class="panel" aria-labelledby="pref-map-h">
+      <h2 id="pref-map-h">Map — all 47 prefectures, 2024 <span class="badge">2024</span></h2>
+      <div class="map-toggle" role="group" aria-label="Map measure">
+        <button type="button" id="map-toggle-density" aria-pressed="true">Population density</button>
+        <button type="button" id="map-toggle-population" aria-pressed="false">Total population</button>
+      </div>
+      <div class="map-layout">
+        <div class="map-wrap map-wrap--wide" id="pref-map"></div>
+        <div class="map-side">
+          <h3>Reading the map</h3>
+          <p>The Pacific coast from Tokyo to Osaka is where Japan crowds together: the three densest prefectures — Tokyo (6,462.1/km²), Osaka (4,596.1/km²) and Kanagawa (3,818.1/km²) — sit in the darkest shade. Hokkaido, the largest prefecture by area, is the lightest at 60.4/km².</p>
+          <p>Switch to <b>Total population</b> to see the same map by headcount instead: Hokkaido jumps into the top 10 (5.0 million people) despite its low density, while tiny, dense Kagawa (917,000 people) fades.</p>
+          <p>Click any prefecture on the map to see its population, area and density. The full sortable table is below.</p>
+          <p class="chart-note">Boundaries: Natural Earth 10m admin-1 (via GISGP), public domain. Population: Statistics Bureau of Japan, Current Population Estimates, 1 Oct 2024; area: Geospatial Information Authority of Japan (GSI). Density computed as population ÷ area.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="grid-2">
+      <section class="panel compact" aria-labelledby="top10-h">
+        <h2 id="top10-h">Top 10 prefectures by population</h2>
+        <div class="chart" id="top10-chart"></div>
+        <p class="chart-note">Population, 1 Oct 2024. Source: Statistics Bureau of Japan, Current Population Estimates.</p>
+      </section>
+
+      <section class="panel compact" aria-labelledby="density-h">
+        <h2 id="density-h">10 densest prefectures, 2024</h2>
+        <div class="chart" id="density-chart"></div>
+        <p class="chart-note">People per km², 2024. Population: Statistics Bureau of Japan, 1 Oct 2024; area: Geospatial Information Authority of Japan (GSI). Density computed as population ÷ area. Least dense: Hokkaido, 60.4/km².</p>
+      </section>
+    </div>
+
+    <section aria-labelledby="table-h">
+      <h2 id="table-h">Full table</h2>
+      <div class="search-row">
+        <label for="pref-search">Search prefectures</label>
+        <input type="search" id="pref-search" placeholder="e.g. Hokkaido, Kyoto…" autocomplete="off">
+        <span class="count" id="pref-count"></span>
+      </div>
+      <div class="table-wrap">
+        <table id="pref-table">
+          <caption>Prefectures of Japan — population, area, density</caption>
+          <thead><tr></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="fineprint">Population: Statistics Bureau of Japan, Current Population Estimates, 1 Oct 2024 (rounded to the nearest 10,000 in the source). Area: Geospatial Information Authority of Japan (GSI). Density computed as population ÷ area, to 1 decimal place.</p>
+    </section>
+
+    <section aria-labelledby="notes-h">
+      <h2 id="notes-h">What the table shows</h2>
+      <ul class="tight" id="pref-notes"></ul>
+    </section>
+  </div>
+  </section>
 </main>
 
 <footer class="site-footer">
@@ -147,54 +542,8 @@
 <script src="data.js"></script>
 <script src="map.js"></script>
 <script src="charts.js"></script>
-<script>
-  // Headline indicator cards, bento layout: Population + GDP are heroes
-  // (span 2, large sparkline); the other four are standard. Each card:
-  // label, big value + blue delta badge computed from the same series the
-  // sparkline draws, large sparkline, one short context line, source +
-  // year footer. Poverty has no annual series, so its card draws the
-  // 5 survey-year points (2012–2024, evenly spaced 3 years apart) instead.
-  var wrap = document.getElementById("headline-cards");
-  var HERO = { population: true, gdp: true };
-  HEADLINE.forEach(function (h) {
-    var card = document.createElement("div");
-    card.className = "card" + (HERO[h.key] ? " hero" : "");
-    var sp = SPARK[h.key];
-    var delta = "";
-    var sparkHtml = "";
-    if (sp) {
-      var mode = (h.key === "unemployment" || h.key === "inflation") ? "pp" : "pct";
-      delta = "<span class='delta'>" + deltaBadge(sp.values, mode) + "</span>";
-      sparkHtml = "<div class='spark' id='spark-" + h.key + "'></div>" +
-        "<p class='spark-range'>" + sp.range + " · 2015–2024</p>";
-    } else if (h.key === "poverty") {
-      var pv = POVERTY_SURVEY.map(function (d) { return { year: d.year, value: d.all }; });
-      delta = "<span class='delta'>" + deltaBadge(pv, "pp") + "</span>";
-      sparkHtml = "<div class='spark' id='spark-poverty'></div>" +
-        "<p class='spark-range'>16.1% → 15.0% · survey years</p>";
-    }
-    card.innerHTML =
-      "<p class='label'>" + h.label + "</p>" +
-      "<p class='value-row'><span class='value'>" + h.value + "</span>" + delta + "</p>" +
-      sparkHtml +
-      "<p class='sub'>" + h.short + "</p>" +
-      "<p class='src'><b>" + h.year + "</b> · " + h.source + "</p>";
-    wrap.appendChild(card);
-    if (sp) {
-      sparkline("spark-" + h.key, sp.values, { height: HERO[h.key] ? 56 : 40, fmt: sp.fmt,
-        label: "Trend 2015 to 2024: " + h.label + ", " + sp.range });
-    } else if (h.key === "poverty") {
-      sparkline("spark-poverty", pv, { height: 40,
-        fmt: function (v) { return v.toFixed(1) + "%"; },
-        label: "Relative poverty by survey year: 16.1% in 2012 to 15.0% in 2024" });
-    }
-  });
-
-  renderJapanMap("overview-map", { mode: "density" });
-
-  lineChart("pop-trend-chart", POP_TREND, { height: 130, label: "Line chart: Japan's population fell from 127.1 million in 2015 to 124.0 million in 2024" });
-  donutChart("gdp-donut", GDP_SECTORS, { height: 150, label: "Donut chart: services 71.4%, industry 26.8%, agriculture 1.0% of GDP in 2024" });
-  ageBarChart("age-chart", AGE_STRUCTURE, { height: 170, label: "Bar chart: ages 0 to 14, 11.2%; ages 15 to 64, 59.6%; ages 65 and over, 29.3%" });
-</script>
+<script src="views.js"></script>
+<script src="router.js"></script>
+<script src="search.js"></script>
 </body>
 </html>

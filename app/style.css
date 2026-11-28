@@ -33,6 +33,45 @@ body {
 a { color: #2b4acb; }
 a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 
+/* SPA views — only one visible at a time; the router toggles hidden. */
+.view[hidden] { display: none; }
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* Header search — pill input in the header bar (desktop) / full-width
+   row under the nav (mobile). Live dropdown results below the input. */
+.header-search { position: relative; flex: 1 1 180px; max-width: 300px; margin-left: auto; min-width: 0; }
+.header-search input[type="search"] {
+  width: 100%; padding: 9px 16px 9px 38px; font: inherit; font-size: .92rem;
+  border: 1px solid var(--line); border-radius: 999px; background: #f7f7f5 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Ccircle cx='7' cy='7' r='5' fill='none' stroke='%23667085' stroke-width='1.8'/%3E%3Cline x1='11' y1='11' x2='14.5' y2='14.5' stroke='%23667085' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat 13px center;
+  color: var(--ink-soft);
+}
+.header-search input[type="search"]:focus { background-color: #fff; border-color: var(--blue); }
+.search-results {
+  position: absolute; top: calc(100% + 6px); left: 0; right: 0; z-index: 60;
+  background: #fff; border: 1px solid var(--line); border-radius: 14px;
+  box-shadow: 0 12px 32px rgba(30, 42, 74, .16);
+  max-height: 360px; overflow-y: auto; padding: 6px;
+}
+.search-results[hidden] { display: none; }
+.search-group {
+  font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .07em;
+  color: var(--muted); padding: 8px 10px 4px;
+}
+.search-result {
+  display: block; width: 100%; text-align: left; background: none; border: 0;
+  padding: 8px 10px; border-radius: 9px; cursor: pointer; font: inherit;
+}
+.search-result:hover, .search-result.active { background: var(--blue-pale); }
+.search-result-title { display: block; font-weight: 700; color: var(--ink); font-size: .92rem; }
+.search-result-sub { display: block; font-size: .82rem; color: var(--muted); }
+.search-empty { padding: 12px 10px; font-size: .9rem; color: var(--muted); }
+
+/* Highlighted table row (header-search landing on a prefecture). */
+tbody tr.row-highlight td { background: #dbe4ff; }
+
 /* Header + pill nav — light floating header (restyle 29 Nov 2026):
    white bar with a hairline divider, brand left, pill nav right.
    Active tab stays a solid royal-blue pill. */
@@ -55,7 +94,9 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid 
 }
 .brand h1 { font-size: 1.25rem; margin: 0; color: var(--ink); letter-spacing: .2px; white-space: nowrap; }
 .brand .badge { margin-left: 2px; }
-nav.main-nav { margin-left: auto; }
+nav.main-nav { margin-left: auto; min-width: 0; } /* min-width:0 lets the
+   pill row shrink to the header width and scroll internally on mobile,
+   instead of forcing the page wider than the viewport */
 nav.main-nav ul {
   list-style: none; margin: 0; padding: 0;
   display: flex; flex-wrap: wrap; gap: 4px;
@@ -246,10 +287,13 @@ hr.soft { border: 0; border-top: 1px solid var(--line); margin: 26px 0; }
 .vintage-note { font-size: .78rem; color: var(--muted); margin: 0 0 10px; }
 .vintage-note b { color: var(--ink); }
 
-/* Choropleth map panel */
+/* Choropleth map panel — enlarged 29 Nov 2026 (rev. 5): the map is the
+   visual anchor of the cover, so it gets most of the panel width.
+   viewBox stays 0 0 440 540 (same boundaries, same data); only the
+   rendered size grows. */
 .map-layout { display: flex; gap: 24px; align-items: flex-start; }
-.map-wrap { flex: 0 0 268px; max-width: 288px; }
-.map-wrap--wide { flex-basis: 340px; max-width: 360px; }
+.map-wrap { flex: 0 0 440px; max-width: 480px; }
+.map-wrap--wide { flex-basis: 480px; max-width: 540px; }
 .map-wrap svg.japan-map { display: block; }
 .japan-map path { cursor: pointer; }
 .japan-map path.selected { stroke: var(--blue); stroke-width: 2; }
@@ -271,5 +315,25 @@ hr.soft { border: 0; border-top: 1px solid var(--line); margin: 26px 0; }
 .map-toggle button[aria-pressed="true"] { background: var(--blue); color: #fff; border-color: var(--blue); }
 @media (max-width: 760px) {
   .map-layout { flex-direction: column; }
-  .map-wrap, .map-wrap--wide { flex-basis: auto; margin: 0 auto; max-width: 340px; width: 100%; }
+  .map-wrap, .map-wrap--wide { flex-basis: auto; margin: 0 auto; max-width: 420px; width: 100%; }
+}
+
+/* Mobile header (rev. 5, 29 Nov 2026): three clean rows — compact brand
+   row, then the pill nav as one horizontally scrollable row (scroll-snap,
+   no visible scrollbar), then the search box full-width. No wrapping
+   pills, no overlap, no horizontal page overflow. */
+@media (max-width: 760px) {
+  .site-header .wrap { padding: 10px 16px 12px; gap: 10px 12px; }
+  .brand { flex-basis: 100%; }
+  .brand h1 { font-size: 1.15rem; }
+  nav.main-nav { margin-left: 0; flex-basis: 100%; order: 2; }
+  nav.main-nav ul {
+    flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none;
+    -webkit-overflow-scrolling: touch; scroll-snap-type: x mandatory;
+    padding-bottom: 2px;
+  }
+  nav.main-nav ul::-webkit-scrollbar { display: none; }
+  nav.main-nav a { padding: 7px 14px; font-size: .9rem; white-space: nowrap; scroll-snap-align: start; }
+  .header-search { order: 3; flex-basis: 100%; max-width: none; margin-left: 0; }
+  .header-search input[type="search"] { font-size: 16px; } /* no iOS zoom on focus */
 }
