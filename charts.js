@@ -401,20 +401,26 @@
     const c = typeof container === "string" ? document.getElementById(container) : container;
     if (!c || !values || values.length < 2) return;
     const W = 200, H = opts.height || 44, padX = 4, padT = 6, padB = 6;
+    // Match the viewBox width to the container's rendered width, so the
+    // sparkline's height on screen equals opts.height at any card width
+    // (the SVG scales uniformly: width 100%, height auto). Without this,
+    // a 200-wide viewBox stretched across a ~460px hero card would render
+    // more than twice as tall as intended and push the map below the fold.
+    const VW = Math.max(160, (c && c.clientWidth) || opts.width || W);
     const color = opts.color || BLUE;
     const fmt = opts.fmt || (v => String(v));
     const vals = values.map(d => d.value);
     let lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals);
     const span = (hi - lo) || Math.abs(hi) || 1;
     lo -= span * 0.12; hi += span * 0.12;
-    const x = i => padX + (i * (W - 2 * padX)) / (values.length - 1);
+    const x = i => padX + (i * (VW - 2 * padX)) / (values.length - 1);
     const y = v => padT + (1 - (v - lo) / (hi - lo)) * (H - padT - padB);
-    const s = svg(W, H, "0 0 " + W + " " + H, opts.label || "Trend 2015 to 2024");
+    const s = svg(VW, H, "0 0 " + VW + " " + H, opts.label || "Trend 2015 to 2024");
     if (lo < 0 && hi > 0) {
-      s.appendChild(el("line", { x1: padX, x2: W - padX, y1: y(0), y2: y(0), stroke: "#9aa9bb", "stroke-width": 1, "stroke-dasharray": "3 3" }));
+      s.appendChild(el("line", { x1: padX, x2: VW - padX, y1: y(0), y2: y(0), stroke: "#9aa9bb", "stroke-width": 1, "stroke-dasharray": "3 3" }));
     }
     const pts = values.map((d, i) => x(i).toFixed(1) + "," + y(d.value).toFixed(1)).join(" ");
-    s.appendChild(el("polygon", { points: padX + "," + y(lo) + " " + pts + " " + (W - padX) + "," + y(lo), fill: color, opacity: 0.08 }));
+    s.appendChild(el("polygon", { points: padX + "," + y(lo) + " " + pts + " " + (VW - padX) + "," + y(lo), fill: color, opacity: 0.08 }));
     s.appendChild(el("polyline", { points: pts, fill: "none", stroke: color, "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round" }));
     s.appendChild(el("circle", { cx: x(0), cy: y(vals[0]), r: 2.5, fill: color, stroke: "#fff", "stroke-width": 1 }));
     s.appendChild(el("circle", { cx: x(values.length - 1), cy: y(vals[vals.length - 1]), r: 2.5, fill: color, stroke: "#fff", "stroke-width": 1 }));

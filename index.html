@@ -13,7 +13,7 @@
     <div class="brand">
       <span class="mark" aria-hidden="true">日</span>
       <h1>Nihon Numbers</h1>
-      <p class="tagline">Japan in numbers — verified, sourced, plainly stated</p>
+      <span class="badge">Verified 2024</span>
     </div>
     <nav class="main-nav" aria-label="Main navigation">
       <ul>
@@ -32,9 +32,9 @@
     <p class="lede">Capital Tokyo · Currency: yen (JPY) · Constitutional monarchy · Pop. rank 11th–12th.</p>
 
     <section aria-label="Key indicators">
-      <div class="cards compact" id="headline-cards"></div>
+      <div class="cards bento" id="headline-cards"></div>
     </section>
-    <p class="vintage-note"><b>Vintage note:</b> GDP uses the current World Bank vintage (Nov 2026) — $4.19tn and $33,797 per capita (first release: $4.02tn, $32,465). Sparklines cover 2015–2024; poverty has no annual series.</p>
+    <p class="vintage-note"><b>Vintage note:</b> GDP uses the current World Bank vintage (Nov 2026) — $4.19tn, $33,797 per capita (first release: $4.02tn, $32,465). Poverty has no annual series.</p>
 
     <section class="panel compact" aria-labelledby="map-h">
       <h2 id="map-h">Where people live — density by prefecture, 2024 <span class="badge">2024</span></h2>
@@ -97,23 +97,35 @@
 
     <section class="panel" aria-labelledby="more-h">
       <h2 id="more-h">More numbers</h2>
-      <div class="cards">
-        <div class="card">
+      <div class="cards bento">
+        <div class="card hero">
           <p class="label">Life expectancy</p>
-          <p class="value">87.13 <span style="font-size:.55em">years</span></p>
-          <p class="sub">Women — world #1 for women, 40th straight year. Men: 81.09 years (world #6). Both sexes: 84.04 years.</p>
+          <p class="value-row"><span class="value">87.13 <span class="unit">years</span></span></p>
+          <div class="mini-bars">
+            <div class="mini-bar-row"><span class="mb-label">Women</span><span class="mb-track"><span class="mb-fill" style="width:100%"></span></span><span class="mb-val">87.13</span></div>
+            <div class="mini-bar-row"><span class="mb-label">Men</span><span class="mb-track"><span class="mb-fill soft" style="width:93.1%"></span></span><span class="mb-val">81.09</span></div>
+            <div class="mini-bar-row"><span class="mb-label">Both sexes</span><span class="mb-track"><span class="mb-fill soft" style="width:96.5%"></span></span><span class="mb-val">84.04</span></div>
+          </div>
+          <p class="sub">Women — world #1, 40th straight year · men world #6.</p>
           <p class="src"><b>2024</b> · MHLW, Abridged Life Tables 2024</p>
         </div>
         <div class="card">
           <p class="label">Tertiary education</p>
-          <p class="value">66%</p>
-          <p class="sub">Of 25–34-year-olds hold a tertiary qualification (OECD average 48%). Ages 25–64: 57% (OECD average 42%). Japan does not publish a literacy rate, so tertiary attainment is the education headline.</p>
+          <p class="value-row"><span class="value">66%</span></p>
+          <div class="mini-bars">
+            <div class="mini-bar-row"><span class="mb-label">Japan 25–34</span><span class="mb-track"><span class="mb-fill" style="width:100%"></span></span><span class="mb-val">66%</span></div>
+            <div class="mini-bar-row"><span class="mb-label">OECD 25–34</span><span class="mb-track"><span class="mb-fill soft" style="width:72.7%"></span></span><span class="mb-val">48%</span></div>
+          </div>
+          <p class="sub">Ages 25–64: 57% (OECD 42%).</p>
           <p class="src"><b>2024</b> · OECD, Education at a Glance 2025</p>
         </div>
         <div class="card">
           <p class="label">Total area</p>
-          <p class="value">377,975 <span style="font-size:.55em">km²</span></p>
-          <p class="sub">Land area (excluding inland water): 364,569 km². Population density: 327.5 persons/km² on total area.</p>
+          <p class="value-row"><span class="value">377,975 <span class="unit">km²</span></span></p>
+          <div class="mini-bars">
+            <div class="mini-bar-row"><span class="mb-label">Land area</span><span class="mb-track"><span class="mb-fill" style="width:96.5%"></span></span><span class="mb-val">364,569</span></div>
+          </div>
+          <p class="sub">Density 327.5 persons/km².</p>
           <p class="src"><b>2024</b> · Geospatial Information Authority of Japan (GSI), 2024 National Area Survey; World Bank WDI</p>
         </div>
       </div>
@@ -136,31 +148,45 @@
 <script src="map.js"></script>
 <script src="charts.js"></script>
 <script>
-  // Headline indicator cards, each with a 2015–2024 sparkline where an
-  // annual series exists. Poverty has no annual series (MHLW surveys
-  // every 3 years), so its card shows the survey-years trend in text.
+  // Headline indicator cards, bento layout: Population + GDP are heroes
+  // (span 2, large sparkline); the other four are standard. Each card:
+  // label, big value + blue delta badge computed from the same series the
+  // sparkline draws, large sparkline, one short context line, source +
+  // year footer. Poverty has no annual series, so its card draws the
+  // 5 survey-year points (2012–2024, evenly spaced 3 years apart) instead.
   var wrap = document.getElementById("headline-cards");
+  var HERO = { population: true, gdp: true };
   HEADLINE.forEach(function (h) {
     var card = document.createElement("div");
-    card.className = "card";
+    card.className = "card" + (HERO[h.key] ? " hero" : "");
     var sp = SPARK[h.key];
+    var delta = "";
     var sparkHtml = "";
     if (sp) {
+      var mode = (h.key === "unemployment" || h.key === "inflation") ? "pp" : "pct";
+      delta = "<span class='delta'>" + deltaBadge(sp.values, mode) + "</span>";
       sparkHtml = "<div class='spark' id='spark-" + h.key + "'></div>" +
         "<p class='spark-range'>" + sp.range + " · 2015–2024</p>";
     } else if (h.key === "poverty") {
-      sparkHtml = "<p class='spark-range no-chart'>Survey years only: 16.1% (2012) → 15.0% (2024) — no annual data</p>";
+      var pv = POVERTY_SURVEY.map(function (d) { return { year: d.year, value: d.all }; });
+      delta = "<span class='delta'>" + deltaBadge(pv, "pp") + "</span>";
+      sparkHtml = "<div class='spark' id='spark-poverty'></div>" +
+        "<p class='spark-range'>16.1% → 15.0% · survey years</p>";
     }
     card.innerHTML =
       "<p class='label'>" + h.label + "</p>" +
-      "<p class='value'>" + h.value + "</p>" +
+      "<p class='value-row'><span class='value'>" + h.value + "</span>" + delta + "</p>" +
       sparkHtml +
-      "<p class='sub'>" + h.sub + "</p>" +
+      "<p class='sub'>" + h.short + "</p>" +
       "<p class='src'><b>" + h.year + "</b> · " + h.source + "</p>";
     wrap.appendChild(card);
     if (sp) {
-      sparkline("spark-" + h.key, sp.values, { height: 34, fmt: sp.fmt,
+      sparkline("spark-" + h.key, sp.values, { height: HERO[h.key] ? 56 : 40, fmt: sp.fmt,
         label: "Trend 2015 to 2024: " + h.label + ", " + sp.range });
+    } else if (h.key === "poverty") {
+      sparkline("spark-poverty", pv, { height: 40,
+        fmt: function (v) { return v.toFixed(1) + "%"; },
+        label: "Relative poverty by survey year: 16.1% in 2012 to 15.0% in 2024" });
     }
   });
 

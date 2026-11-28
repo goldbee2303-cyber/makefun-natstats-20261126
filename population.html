@@ -13,7 +13,7 @@
     <div class="brand">
       <span class="mark" aria-hidden="true">日</span>
       <h1>Nihon Numbers</h1>
-      <p class="tagline">Japan in numbers — verified, sourced, plainly stated</p>
+      <span class="badge">Verified 2024</span>
     </div>
     <nav class="main-nav" aria-label="Main navigation">
       <ul>
@@ -31,25 +31,29 @@
     <h1 class="page-title">Population</h1>
     <p class="lede">Japan's population is shrinking: down 550,000 in the year to 1 October 2024, the 14th consecutive annual decrease. Births fell below 700,000 for the first time since records began in 1899, while deaths reached a postwar high.</p>
 
-    <div class="cards">
-      <div class="card">
+    <div class="cards bento">
+      <div class="card hero">
         <p class="label">Total population</p>
-        <p class="value">123,802,000</p>
+        <p class="value-row"><span class="value">123,802,000</span><span class="delta" id="delta-pop"></span></p>
         <div class="spark" id="spark-pop"></div>
         <p class="spark-range">127.1m → 124.0m · 2015–2024 (World Bank series)</p>
-        <p class="sub">123.802 million. Change on 2023: −550,000 (−0.44%).</p>
+        <p class="sub">Change on 2023: −550,000 (−0.44%).</p>
         <p class="src"><b>1 Oct 2024</b> · Statistics Bureau of Japan, Current Population Estimates</p>
       </div>
       <div class="card">
         <p class="label">Women / men</p>
-        <p class="value">63.57m / 60.23m</p>
-        <p class="sub">63,569,000 women and 60,233,000 men.</p>
+        <p class="value-row"><span class="value">63.57m <span class="unit">women</span></span></p>
+        <div class="mini-bars">
+          <div class="mini-bar-row"><span class="mb-label">Women</span><span class="mb-track"><span class="mb-fill" style="width:100%"></span></span><span class="mb-val">63.57m</span></div>
+          <div class="mini-bar-row"><span class="mb-label">Men</span><span class="mb-track"><span class="mb-fill soft" style="width:94.8%"></span></span><span class="mb-val">60.23m</span></div>
+        </div>
+        <p class="sub">Women 51.3% · men 48.7%.</p>
         <p class="src"><b>1 Oct 2024</b> · Statistics Bureau of Japan, Current Population Estimates</p>
       </div>
       <div class="card">
         <p class="label">Latest census count</p>
-        <p class="value">123,049,524</p>
-        <p class="sub">Preliminary count, 2025 Population Census — final results may revise it.</p>
+        <p class="value-row"><span class="value">123,049,524</span></p>
+        <p class="sub">2025 census, preliminary.</p>
         <p class="src"><b>1 Oct 2025</b> · Statistics Bureau of Japan, 2025 Population Census preliminary counts (released 29 May 2026)</p>
       </div>
     </div>
@@ -64,7 +68,7 @@
       <section class="panel compact" aria-labelledby="births-deaths-h">
         <h2 id="births-deaths-h">Live births vs deaths, 2015–2024 <span class="badge">2015–2024</span></h2>
         <div class="chart" id="births-deaths-chart"></div>
-        <p class="chart-note">Japanese nationals in Japan only. 2015–2023 confirmed counts; 2024 preliminary (686,061 births; 1,605,298 deaths). Natural change widened every year: −284,789 in 2015 to −919,237 in 2024. Source: MHLW, Vital Statistics.</p>
+        <p class="chart-note">Japanese nationals in Japan only. 2015–2023 confirmed counts; 2024 preliminary (686,061 births; 1,605,298 deaths). Confirmed 2024 counts: 686,173 births; 1,605,378 deaths. Natural change widened every year: −284,789 in 2015 to −919,237 in 2024. Source: MHLW, Vital Statistics.</p>
       </section>
 
       <section class="panel compact" aria-labelledby="tfr-h">
@@ -96,43 +100,43 @@
 
     <section aria-labelledby="vital-h">
       <h2 id="vital-h">Births, deaths &amp; fertility</h2>
-      <div class="cards">
-        <div class="card">
+      <div class="cards bento">
+        <div class="card hero">
           <p class="label">Total fertility rate</p>
-          <p class="value">1.15</p>
+          <p class="value-row"><span class="value">1.15</span><span class="delta" id="delta-tfr"></span></p>
           <div class="spark" id="spark-tfr"></div>
           <p class="spark-range">1.45 → 1.15 · 2015–2024</p>
           <p class="sub">Record low; down from 1.20 in 2023.</p>
           <p class="src"><b>2024</b> · MHLW, Vital Statistics 2024</p>
         </div>
-        <div class="card">
+        <div class="card hero">
           <p class="label">Live births</p>
-          <p class="value">686,061</p>
+          <p class="value-row"><span class="value">686,061</span><span class="delta" id="delta-births"></span></p>
           <div class="spark" id="spark-births"></div>
           <p class="spark-range">1.01m → 0.69m · 2015–2024</p>
-          <p class="sub">First year below 700,000 since records began in 1899; −5.7% on 2023. Preliminary count; confirmed count 686,173.</p>
+          <p class="sub">First below 700,000 since 1899; −5.7% on 2023.</p>
           <p class="src"><b>2024</b> · MHLW, Vital Statistics 2024</p>
         </div>
-        <div class="card">
+        <div class="card hero">
           <p class="label">Deaths</p>
-          <p class="value">1,605,298</p>
+          <p class="value-row"><span class="value">1,605,298</span><span class="delta" id="delta-deaths"></span></p>
           <div class="spark" id="spark-deaths"></div>
           <p class="spark-range">1.29m → 1.61m · 2015–2024</p>
-          <p class="sub">Highest in the postwar period. Preliminary count; confirmed count 1,605,378.</p>
+          <p class="sub">Highest in the postwar period.</p>
           <p class="src"><b>2024</b> · MHLW, Vital Statistics 2024</p>
         </div>
         <div class="card">
           <p class="label">Natural decrease</p>
-          <p class="value red">919,237</p>
+          <p class="value-row"><span class="value red">919,237</span><span class="delta" id="delta-natural"></span></p>
           <div class="spark" id="spark-natural"></div>
           <p class="spark-range">−285k → −919k · 2015–2024</p>
-          <p class="sub">Deaths minus births — a record, and the 18th straight year of natural decrease.</p>
+          <p class="sub">Record · 18th straight year.</p>
           <p class="src"><b>2024</b> · MHLW, Vital Statistics 2024</p>
         </div>
         <div class="card">
           <p class="label">Marriages</p>
-          <p class="value">485,063</p>
-          <p class="sub">Up 10,322 on 2023 — the first rise in 2 years.</p>
+          <p class="value-row"><span class="value">485,063</span></p>
+          <p class="sub">First rise in 2 years.</p>
           <p class="src"><b>2024</b> · MHLW, Vital Statistics 2024</p>
         </div>
       </div>
@@ -169,15 +173,23 @@
 <script src="charts.js"></script>
 <script>
   // Card sparklines, 2015–2024 (one consistent source each; see data.js).
-  sparkline("spark-pop", SPARK.population.values, { fmt: SPARK.population.fmt, label: "Trend 2015 to 2024: population, 127.1m to 124.0m" });
+  // Hero cards get a 60px sparkline, standard cards 46px. Delta badges
+  // are computed from the same series the sparkline draws.
+  sparkline("spark-pop", SPARK.population.values, { height: 56, fmt: SPARK.population.fmt, label: "Trend 2015 to 2024: population, 127.1m to 124.0m" });
   sparkline("spark-tfr", TFR_SERIES.map(function (d) { return { year: d.year, value: d.tfr }; }),
-    { fmt: function (v) { return v.toFixed(2); }, label: "Trend 2015 to 2024: total fertility rate, 1.45 to 1.15" });
+    { height: 56, fmt: function (v) { return v.toFixed(2); }, label: "Trend 2015 to 2024: total fertility rate, 1.45 to 1.15" });
   sparkline("spark-births", BIRTHS_DEATHS.map(function (d) { return { year: d.year, value: d.births }; }),
-    { fmt: function (v) { return (v / 1e6).toFixed(2) + "m"; }, label: "Trend 2015 to 2024: live births, 1.01m to 0.69m" });
+    { height: 56, fmt: function (v) { return (v / 1e6).toFixed(2) + "m"; }, label: "Trend 2015 to 2024: live births, 1.01m to 0.69m" });
   sparkline("spark-deaths", BIRTHS_DEATHS.map(function (d) { return { year: d.year, value: d.deaths }; }),
-    { fmt: function (v) { return (v / 1e6).toFixed(2) + "m"; }, label: "Trend 2015 to 2024: deaths, 1.29m to 1.61m" });
+    { height: 56, fmt: function (v) { return (v / 1e6).toFixed(2) + "m"; }, label: "Trend 2015 to 2024: deaths, 1.29m to 1.61m" });
   sparkline("spark-natural", BIRTHS_DEATHS.map(function (d) { return { year: d.year, value: d.natural }; }),
-    { fmt: function (v) { return Math.round(v / 1000) + "k"; }, label: "Trend 2015 to 2024: natural change, -285k to -919k" });
+    { height: 40, fmt: function (v) { return Math.round(v / 1000) + "k"; }, label: "Trend 2015 to 2024: natural change, -285k to -919k" });
+
+  document.getElementById("delta-pop").textContent = deltaBadge(SPARK.population.values, "pct");
+  document.getElementById("delta-tfr").textContent = deltaBadge(TFR_SERIES.map(function (d) { return { year: d.year, value: d.tfr }; }), "pct");
+  document.getElementById("delta-births").textContent = deltaBadge(BIRTHS_DEATHS.map(function (d) { return { year: d.year, value: d.births }; }), "pct");
+  document.getElementById("delta-deaths").textContent = deltaBadge(BIRTHS_DEATHS.map(function (d) { return { year: d.year, value: d.deaths }; }), "pct");
+  document.getElementById("delta-natural").textContent = deltaBadge(BIRTHS_DEATHS.map(function (d) { return { year: d.year, value: d.natural }; }), "x");
 
   lineChart("pop-trend-chart", POP_TREND, { height: 220, label: "Line chart: Japan's population fell from 127.1 million in 2015 to 124.0 million in 2024" });
   ageBarChart("age-chart", AGE_STRUCTURE, { height: 220, label: "Bar chart: ages 0 to 14, 11.2%; ages 15 to 64, 59.6%; ages 65 and over, 29.3%" });
