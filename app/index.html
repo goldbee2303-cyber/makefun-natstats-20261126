@@ -37,7 +37,7 @@
     <p class="vintage-note"><b>Vintage note:</b> GDP uses the current World Bank vintage (Nov 2026) — $4.19tn and $33,797 per capita (first release: $4.02tn, $32,465). Sparklines cover 2015–2024; poverty has no annual series.</p>
 
     <section class="panel compact" aria-labelledby="map-h">
-      <h2 id="map-h">Where people live — density by prefecture, 2024</h2>
+      <h2 id="map-h">Where people live — density by prefecture, 2024 <span class="badge">2024</span></h2>
       <div class="map-layout">
         <div class="map-wrap" id="overview-map"></div>
         <div class="map-side">
@@ -56,21 +56,40 @@
       </div>
     </section>
 
+    <section class="highlight" aria-labelledby="highlight-h">
+      <span class="badge on-dark">2024 · Verified</span>
+      <h2 id="highlight-h">Japan is shrinking — and ageing fast</h2>
+      <p>Population fell 550,000 in the year to 1 October 2024, the 14th consecutive annual decrease. Births fell below 700,000 for the first time since records began in 1899, while deaths reached a postwar high.</p>
+      <div class="pbar">
+        <div class="pbar-row"><span>Ages 0–14</span><span class="pct">11.2%</span></div>
+        <div class="track"><div class="fill" style="width:11.2%"></div></div>
+      </div>
+      <div class="pbar">
+        <div class="pbar-row"><span>Ages 15–64</span><span class="pct">59.6%</span></div>
+        <div class="track"><div class="fill" style="width:59.6%"></div></div>
+      </div>
+      <div class="pbar">
+        <div class="pbar-row"><span>Ages 65+</span><span class="pct">29.3%</span></div>
+        <div class="track"><div class="fill" style="width:29.3%"></div></div>
+      </div>
+      <p class="src-line">Age structure, 1 Oct 2024 · Source: Statistics Bureau of Japan, Current Population Estimates.</p>
+    </section>
+
     <section class="panel compact" aria-labelledby="pop-trend-h">
-      <h2 id="pop-trend-h">Population trend, 2015–2024</h2>
+      <h2 id="pop-trend-h">Population trend, 2015–2024 <span class="badge">2015–2024</span></h2>
       <div class="chart" id="pop-trend-chart"></div>
       <p class="chart-note">Source: World Bank, World Development Indicators (SP.POP.TOTL, mid-year) — one consistent 10-year series. It differs slightly from the Statistics Bureau's 1-October estimates (2024: 123,975,371 vs 123,802,000) by reference date and revision vintage; the two series are never mixed.</p>
     </section>
 
     <div class="grid-2">
       <section class="panel compact" aria-labelledby="gdp-sector-h">
-        <h2 id="gdp-sector-h">GDP by sector, 2024</h2>
+        <h2 id="gdp-sector-h">GDP by sector, 2024 <span class="badge">2024</span></h2>
         <div class="chart" id="gdp-donut"></div>
         <p class="chart-note">Source: World Bank WDI, value added by sector (% of GDP), 2024. Shares sum to 99.2%; the residual ~0.8% is taxes less subsidies. Manufacturing (18.8%) is a subset of industry.</p>
       </section>
 
       <section class="panel compact" aria-labelledby="age-h">
-        <h2 id="age-h">Age structure, 1 Oct 2024</h2>
+        <h2 id="age-h">Age structure, 1 Oct 2024 <span class="badge">2024</span></h2>
         <div class="chart" id="age-chart"></div>
         <p class="chart-note">Source: Statistics Bureau of Japan, Current Population Estimates. 29.3% of the population is aged 65 or older; 11.2% is under 15.</p>
       </section>

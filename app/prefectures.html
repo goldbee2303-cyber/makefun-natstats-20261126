@@ -32,7 +32,7 @@
     <p class="lede">Population, area and density for every prefecture. Click a column heading to sort; type in the search box to filter. Tokyo alone holds 14.2 million people — more than the 11 smallest prefectures combined.</p>
 
     <section class="panel" aria-labelledby="map-h">
-      <h2 id="map-h">Map — all 47 prefectures, 2024</h2>
+      <h2 id="map-h">Map — all 47 prefectures, 2024 <span class="badge">2024</span></h2>
       <div class="map-toggle" role="group" aria-label="Map measure">
         <button type="button" id="map-toggle-density" aria-pressed="true">Population density</button>
         <button type="button" id="map-toggle-population" aria-pressed="false">Total population</button>
@@ -111,14 +111,14 @@
   var top10 = PREFECTURES.slice(0, 10).map(function (p) {
     return { label: p.name, value: p.pop, display: fmt(p.pop) };
   });
-  hbarChart("top10-chart", top10, { width: 480, rowH: 28, label: "Horizontal bar chart: Tokyo 14,178,000 down to Shizuoka 3,527,000", color: "#1f3a5f" });
+  hbarChart("top10-chart", top10, { width: 480, rowH: 28, label: "Horizontal bar chart: Tokyo 14,178,000 down to Shizuoka 3,527,000", color: "#3b5bdb" });
 
   // 10 densest prefectures, 2024 (density = population ÷ area).
   var densest = PREFECTURES.slice().sort(function (a, b) { return density(b) - density(a); }).slice(0, 10).map(function (p) {
     return { label: p.name, value: density(p),
       display: density(p).toLocaleString("en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) };
   });
-  hbarChart("density-chart", densest, { width: 480, rowH: 28, color: "#c0392b",
+  hbarChart("density-chart", densest, { width: 480, rowH: 28, color: "#3b5bdb",
     label: "Horizontal bar chart: densest prefectures 2024 — Tokyo 6,462.1 down to Kyoto 546.4 per square kilometre" });
 
   var rows = PREFECTURES.map(function (p, i) {

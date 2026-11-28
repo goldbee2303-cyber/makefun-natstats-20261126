@@ -42,7 +42,7 @@
       </div>
       <div class="card">
         <p class="label">Real GDP growth</p>
-        <p class="value">−0.2%</p>
+        <p class="value red">−0.2%</p>
         <div class="spark" id="spark-growth"></div>
         <p class="spark-range">+1.8% → −0.2% · 2015–2024</p>
         <p class="sub">Current World Bank vintage. First release (Feb 2025): +0.1%.</p>
@@ -88,13 +88,13 @@
 
     <div class="grid-2">
       <section class="panel compact" aria-labelledby="gdp-growth-h">
-        <h2 id="gdp-growth-h">Real GDP growth, 2015–2024</h2>
+        <h2 id="gdp-growth-h">Real GDP growth, 2015–2024 <span class="badge">2015–2024</span></h2>
         <div class="chart" id="gdp-growth-chart"></div>
         <p class="chart-note">Annual % change in real GDP. 2020 (−4.3%): COVID trough; 2021 (+3.6%): rebound. Source: World Bank WDI, current vintage.</p>
       </section>
 
       <section class="panel compact" aria-labelledby="trade-series-h">
-        <h2 id="trade-series-h">Exports vs imports, 2015–2024</h2>
+        <h2 id="trade-series-h">Exports vs imports, 2015–2024 <span class="badge">2015–2024</span></h2>
         <div class="chart" id="trade-series-chart"></div>
         <p class="chart-note">Goods trade, ¥tn (exports FOB, imports CIF). Source: MOF via Statistical Handbook of Japan 2026, Table 11.1. Surplus years: 2016, 2017, 2020.</p>
       </section>
@@ -127,7 +127,7 @@
     </section>
 
     <section class="panel" aria-labelledby="sectors-h">
-      <h2 id="sectors-h">GDP by sector, 2024</h2>
+      <h2 id="sectors-h">GDP by sector, 2024 <span class="badge">2024</span></h2>
       <div class="chart" id="gdp-donut"></div>
       <p class="chart-note">Source: World Bank WDI, value added by sector (% of GDP), 2024. The three shares sum to 99.2%; the remaining ~0.8% is taxes less subsidies on products, shown as the residual slice — the shares are not rescaled to 100%. Manufacturing is 18.8% of GDP, a subset of industry.</p>
       <div class="table-wrap">
@@ -239,8 +239,8 @@
   // grouped bars, no interpolation between points.
   groupedBarChart("poverty-chart", POVERTY_SURVEY.map(function (d) {
     return { label: String(d.year), bars: [
-      { label: "All ages", value: d.all, color: "#1f3a5f" },
-      { label: "Children (≤17)", value: d.child, color: "#c0392b" } ] };
+      { label: "All ages", value: d.all, color: "#3b5bdb" },
+      { label: "Children (≤17)", value: d.child, color: "#a5b4fc" } ] };
   }), { width: 560, height: 220, max: 20,
     label: "Grouped bar chart: relative poverty by survey year — all ages 16.1% in 2012 to 15.0% in 2024; children 16.3% to 11.0%" });
 
@@ -248,14 +248,14 @@
   vbarChart("gdp-growth-chart", GDP_GROWTH.map(function (d) {
     return { label: String(d.year), value: d.growth,
       display: (d.growth > 0 ? "+" : "") + d.growth.toFixed(1) + "%" };
-  }), { width: 480, height: 130, color: "#1f3a5f", negColor: "#c0392b",
+  }), { width: 480, height: 130, color: "#3b5bdb", negColor: "#c0392b",
     yFmt: function (v) { return (v > 0 ? "+" : "") + v + "%"; },
     label: "Bar chart: real GDP growth 2015 to 2024, from +1.8% in 2015 to -0.2% in 2024, with a -4.3% trough in 2020" });
 
   // Exports vs imports, ¥ trillion.
   multiLineChart("trade-series-chart", [
-    { name: "Exports", color: "#1f3a5f", points: TRADE_SERIES.map(function (d) { return { x: d.year, y: d.exports / 1000 }; }) },
-    { name: "Imports", color: "#c0392b", points: TRADE_SERIES.map(function (d) { return { x: d.year, y: d.imports / 1000 }; }) }
+    { name: "Exports", color: "#3b5bdb", points: TRADE_SERIES.map(function (d) { return { x: d.year, y: d.exports / 1000 }; }) },
+    { name: "Imports", color: "#8a9bb0", points: TRADE_SERIES.map(function (d) { return { x: d.year, y: d.imports / 1000 }; }) }
   ], { width: 480, height: 130,
     yFmt: function (v) { return "¥" + v + "tn"; },
     valueFmt: function (v) { return "¥" + v.toFixed(1) + "tn"; },
@@ -263,18 +263,18 @@
 
   hbarChart("exp-goods-chart", TRADE.goods.map(function (g) {
     return { label: g.group, value: g.share, display: g.share.toFixed(1) + "%" };
-  }), { width: 480, rowH: 28, padL: 200, fontSize: 11, color: "#1f3a5f",
+  }), { width: 480, rowH: 28, padL: 200, fontSize: 11, color: "#3b5bdb",
     label: "Horizontal bar chart: top export goods 2024 — vehicles 21.7%, machinery 19.1%, electronics 18.5%" });
 
   hbarChart("exp-markets-chart", TRADE.partners.map(function (p) {
     return { label: p.market, value: p.num,
       display: (p.num === 44 ? "about $44bn" : "$" + p.num.toFixed(1) + "bn") + " · " + p.share };
-  }), { width: 480, rowH: 28, padL: 110, padR: 132, color: "#1f3a5f",
+  }), { width: 480, rowH: 28, padL: 110, padR: 132, color: "#3b5bdb",
     label: "Horizontal bar chart: top export markets 2024 — United States $144.2bn, China $137.6bn, South Korea about $44bn" });
 
   vbarChart("cpi-chart", CPI_BARS.map(function (d) {
     return { label: d.label, value: d.value, display: d.display, sub: d.full };
-  }), { height: 150, color: "#1f3a5f",
+  }), { height: 150, color: "#3b5bdb",
     yFmt: function (v) { return (v > 0 ? "+" : "") + v + "%"; },
     label: "Bar chart: CPI 2024 — headline +2.7%, core +2.5%, core-core +2.4%" });
 </script>

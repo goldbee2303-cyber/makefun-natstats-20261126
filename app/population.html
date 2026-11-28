@@ -55,14 +55,14 @@
     </div>
 
     <section class="panel" aria-labelledby="trend-h">
-      <h2 id="trend-h">Population trend, 2015–2024</h2>
+      <h2 id="trend-h">Population trend, 2015–2024 <span class="badge">2015–2024</span></h2>
       <div class="chart" id="pop-trend-chart"></div>
       <p class="chart-note">Source: World Bank, World Development Indicators (SP.POP.TOTL, mid-year). One consistent series for the whole decade. The Statistics Bureau's 1-October series for the same years: 2019: 126,555,000; 2020: 126,146,099 (census); 2021: 125,502,000; 2022: 124,947,000; 2023: 124,352,000; 2024: 123,802,000 — the two series differ by reference date and revision vintage and are never mixed.</p>
     </section>
 
     <div class="grid-2">
       <section class="panel compact" aria-labelledby="births-deaths-h">
-        <h2 id="births-deaths-h">Live births vs deaths, 2015–2024</h2>
+        <h2 id="births-deaths-h">Live births vs deaths, 2015–2024 <span class="badge">2015–2024</span></h2>
         <div class="chart" id="births-deaths-chart"></div>
         <p class="chart-note">Japanese nationals in Japan only. 2015–2023 confirmed counts; 2024 preliminary (686,061 births; 1,605,298 deaths). Natural change widened every year: −284,789 in 2015 to −919,237 in 2024. Source: MHLW, Vital Statistics.</p>
       </section>
@@ -184,8 +184,8 @@
 
   // Births vs deaths, 2015–2024 (deaths above, births below).
   multiLineChart("births-deaths-chart", [
-    { name: "Deaths", color: "#c0392b", points: BIRTHS_DEATHS.map(function (d) { return { x: d.year, y: d.deaths }; }) },
-    { name: "Births", color: "#1f3a5f", points: BIRTHS_DEATHS.map(function (d) { return { x: d.year, y: d.births }; }) }
+    { name: "Deaths", color: "#8a9bb0", points: BIRTHS_DEATHS.map(function (d) { return { x: d.year, y: d.deaths }; }) },
+    { name: "Births", color: "#3b5bdb", points: BIRTHS_DEATHS.map(function (d) { return { x: d.year, y: d.births }; }) }
   ], { width: 480, height: 200,
     yFmt: function (v) { return (v / 1e6).toFixed(1) + "m"; },
     valueFmt: function (v) { return (v / 1e6).toFixed(2) + "m"; },
