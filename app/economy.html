@@ -29,20 +29,20 @@
 <main>
   <div class="wrap">
     <h1 class="page-title">Economy</h1>
-    <p class="lede">Japan is the world's fourth-largest economy by nominal GDP. Real growth was nearly flat in 2024 (+0.1%), while exports of goods hit a record high in yen terms — even as the goods trade deficit ran for a fourth straight year.</p>
+    <p class="lede">Japan is the world's fourth-largest economy. Real growth was −0.2% in 2024; goods exports hit a record high, but the trade deficit ran for a fourth straight year.</p>
 
-    <div class="cards">
+    <div class="cards compact">
       <div class="card">
         <p class="label">GDP, nominal</p>
         <p class="value">$4.02 trillion</p>
-        <p class="sub">¥609.29 trillion (Cabinet Office first release). IMF WEO (Oct 2026) puts the dollar figure at $4.19 trillion — the difference is the exchange-rate conversion, not different yen GDP.</p>
+        <p class="sub">¥609.29tn (Cabinet Office first release). IMF: $4.19tn.</p>
         <p class="src"><b>2024</b> · World Bank WDI; Cabinet Office</p>
       </div>
       <div class="card">
         <p class="label">Real GDP growth</p>
-        <p class="value">+0.1%</p>
-        <p class="sub">Annual real growth. World Bank: 0.10%; Cabinet Office first release: +0.1%.</p>
-        <p class="src"><b>2024</b> · World Bank WDI; Cabinet Office</p>
+        <p class="value">−0.2%</p>
+        <p class="sub">Current World Bank vintage. First release (Feb 2025): +0.1%.</p>
+        <p class="src"><b>2024</b> · World Bank WDI</p>
       </div>
       <div class="card">
         <p class="label">GDP per capita</p>
@@ -53,26 +53,60 @@
       <div class="card">
         <p class="label">Unemployment rate</p>
         <p class="value">2.5%</p>
-        <p class="sub">2024 annual average; 1.76 million unemployed; lowest since 2019. Monthly seasonally adjusted rates ranged 2.4–2.7% (Dec 2024: 2.4%).</p>
+        <p class="sub">2024 annual average; 1.76 million unemployed; lowest since 2019.</p>
         <p class="src"><b>2024</b> · Statistics Bureau of Japan, Labour Force Survey</p>
       </div>
       <div class="card">
         <p class="label">Relative poverty rate</p>
         <p class="value">15.4%</p>
-        <p class="sub">Threshold ¥1.27 million/yr equivalised disposable income (50% of median); child poverty 11.5%. Japan has no official absolute poverty line.</p>
-        <p class="src"><b>Income year 2021</b> · MHLW, Comprehensive Survey of Living Conditions 2022 (published 2023)</p>
+        <p class="sub">Threshold ¥1.27m/yr (50% of median); child poverty 11.5%. No official absolute line.</p>
+        <p class="src"><b>Income year 2021</b> · MHLW, Comprehensive Survey of Living Conditions 2022</p>
       </div>
       <div class="card">
         <p class="label">Inflation (CPI, all items)</p>
         <p class="value">+2.7%</p>
-        <p class="sub">Annual average; index 108.5 (2020=100). Core (less fresh food) +2.5%, core-core (less fresh food and energy) +2.4%.</p>
+        <p class="sub">Annual average; index 108.5 (2020=100). Core +2.5%, core-core +2.4%.</p>
         <p class="src"><b>2024</b> · Statistics Bureau of Japan, CPI Annual Report</p>
       </div>
     </div>
 
     <div class="note">
-      <p><b>A note on the yen GDP figure.</b> The Cabinet Office's first annual release (Feb 2025) gave nominal GDP of ¥609.29 trillion for calendar 2024. Later annual revisions raised the yen figure (one later compilation shows ¥636.9 trillion). The yen figure is vintage-sensitive — it is not presented here as final.</p>
+      <p><b>Yen GDP note:</b> ¥609.29tn is the Cabinet Office first release (Feb 2025); later revisions are higher.</p>
     </div>
+
+    <div class="grid-2">
+      <section class="panel compact" aria-labelledby="gdp-growth-h">
+        <h2 id="gdp-growth-h">Real GDP growth, 2015–2024</h2>
+        <div class="chart" id="gdp-growth-chart"></div>
+        <p class="chart-note">Annual % change in real GDP. 2020 (−4.3%): COVID trough; 2021 (+3.6%): rebound. Source: World Bank WDI, current vintage.</p>
+      </section>
+
+      <section class="panel compact" aria-labelledby="trade-series-h">
+        <h2 id="trade-series-h">Exports vs imports, 2015–2024</h2>
+        <div class="chart" id="trade-series-chart"></div>
+        <p class="chart-note">Goods trade, ¥tn (exports FOB, imports CIF). Source: MOF via Statistical Handbook of Japan 2026, Table 11.1. Surplus years: 2016, 2017, 2020.</p>
+      </section>
+    </div>
+
+    <div class="grid-2">
+      <section class="panel compact" aria-labelledby="exp-goods-h">
+        <h2 id="exp-goods-h">Top export goods, 2024</h2>
+        <div class="chart" id="exp-goods-chart"></div>
+        <p class="chart-note">Share of goods exports. Largest single category: automobiles, ¥10.85tn (~$73bn, +5% YoY). Source: customs-based shares, 2024.</p>
+      </section>
+
+      <section class="panel compact" aria-labelledby="exp-markets-h">
+        <h2 id="exp-markets-h">Top export markets, 2024</h2>
+        <div class="chart" id="exp-markets-chart"></div>
+        <p class="chart-note">Export markets, goods, customs basis. Source: Ministry of Finance, Trade Statistics, 2024.</p>
+      </section>
+    </div>
+
+    <section class="panel compact" aria-labelledby="cpi-h">
+      <h2 id="cpi-h">CPI: headline, core, core-core, 2024</h2>
+      <div class="chart" id="cpi-chart"></div>
+      <p class="chart-note">Annual average change in the consumer price index. Headline = all items (index 108.5); core = less fresh food (107.9); core-core = less fresh food and energy (107.0); index 2020=100. Source: Statistics Bureau of Japan, CPI Annual Report 2024.</p>
+    </section>
 
     <section class="panel" aria-labelledby="sectors-h">
       <h2 id="sectors-h">GDP by sector, 2024</h2>
@@ -101,21 +135,21 @@
       <div class="cards">
         <div class="card">
           <p class="label">Exports of goods (customs)</p>
-          <p class="value">¥107.912 tn</p>
+          <p class="value">¥107.088 tn</p>
           <p class="sub">+6.2% on 2023 — a record high. In World Bank merchandise terms: $707.0 billion.</p>
-          <p class="src"><b>2024</b> · Ministry of Finance, Trade Statistics of Japan; World Bank WDI</p>
+          <p class="src"><b>2024</b> · Ministry of Finance, Trade Statistics; World Bank WDI</p>
         </div>
         <div class="card">
           <p class="label">Imports of goods (customs)</p>
-          <p class="value">¥112.424 tn</p>
-          <p class="sub">+1.8% on 2023. In World Bank merchandise terms: $743.5 billion.</p>
-          <p class="src"><b>2024</b> · Ministry of Finance, Trade Statistics of Japan; World Bank WDI</p>
+          <p class="value">¥112.716 tn</p>
+          <p class="sub">+2.1% on 2023. In World Bank merchandise terms: $743.5 billion.</p>
+          <p class="src"><b>2024</b> · Ministry of Finance, Trade Statistics; World Bank WDI</p>
         </div>
         <div class="card">
           <p class="label">Goods trade balance</p>
-          <p class="value red">−¥5.3325 tn</p>
+          <p class="value red">−¥5.628 tn</p>
           <p class="sub">Deficit for the 4th straight year. In World Bank merchandise terms: −$36.5 billion.</p>
-          <p class="src"><b>2024</b> · Ministry of Finance, Trade Statistics of Japan; World Bank WDI</p>
+          <p class="src"><b>2024</b> · Ministry of Finance, Trade Statistics; World Bank WDI</p>
         </div>
         <div class="card">
           <p class="label">Exports, goods &amp; services</p>
@@ -125,7 +159,7 @@
         </div>
       </div>
       <div class="note">
-        <p><b>Two trade series, shown side by side.</b> The Ministry of Finance customs figures (goods only, customs valuation, in yen) and the World Bank merchandise figures (goods, in US dollars) differ by coverage and valuation — both are shown, with the definition stated. Average exchange rate used by MOF in 2024: ¥150.97 per US$.</p>
+        <p><b>Two trade series, shown side by side.</b> The Ministry of Finance customs figures (goods only, customs valuation, in yen) and the World Bank merchandise figures (goods, in US dollars) differ by coverage and valuation — both are shown, with the definition stated. The 2024 yen figures are from the Statistical Handbook of Japan 2026, Table 11.1; the provisional January-2025 release gave slightly different totals (exports ¥107.912tn, imports ¥112.424tn, balance −¥5.3325tn). Average exchange rate used by MOF in 2024: ¥150.97 per US$.</p>
       </div>
 
       <h3>Top export markets, 2024</h3>
@@ -174,6 +208,40 @@
 <script src="charts.js"></script>
 <script>
   donutChart("gdp-donut", GDP_SECTORS, { label: "Donut chart: services 71.4%, industry 26.8%, agriculture 1.0% of GDP in 2024" });
+
+  // Real GDP growth: diverging bars — positive navy, negative red.
+  vbarChart("gdp-growth-chart", GDP_GROWTH.map(function (d) {
+    return { label: String(d.year), value: d.growth,
+      display: (d.growth > 0 ? "+" : "") + d.growth.toFixed(1) + "%" };
+  }), { width: 480, height: 130, color: "#1f3a5f", negColor: "#c0392b",
+    yFmt: function (v) { return (v > 0 ? "+" : "") + v + "%"; },
+    label: "Bar chart: real GDP growth 2015 to 2024, from +1.8% in 2015 to -0.2% in 2024, with a -4.3% trough in 2020" });
+
+  // Exports vs imports, ¥ trillion.
+  multiLineChart("trade-series-chart", [
+    { name: "Exports", color: "#1f3a5f", points: TRADE_SERIES.map(function (d) { return { x: d.year, y: d.exports / 1000 }; }) },
+    { name: "Imports", color: "#c0392b", points: TRADE_SERIES.map(function (d) { return { x: d.year, y: d.imports / 1000 }; }) }
+  ], { width: 480, height: 130,
+    yFmt: function (v) { return "¥" + v + "tn"; },
+    valueFmt: function (v) { return "¥" + v.toFixed(1) + "tn"; },
+    label: "Line chart: exports vs imports of goods 2015 to 2024, in trillion yen" });
+
+  hbarChart("exp-goods-chart", TRADE.goods.map(function (g) {
+    return { label: g.group, value: g.share, display: g.share.toFixed(1) + "%" };
+  }), { width: 480, rowH: 28, padL: 200, fontSize: 11, color: "#1f3a5f",
+    label: "Horizontal bar chart: top export goods 2024 — vehicles 21.7%, machinery 19.1%, electronics 18.5%" });
+
+  hbarChart("exp-markets-chart", TRADE.partners.map(function (p) {
+    return { label: p.market, value: p.num,
+      display: (p.num === 44 ? "about $44bn" : "$" + p.num.toFixed(1) + "bn") + " · " + p.share };
+  }), { width: 480, rowH: 28, padL: 110, padR: 132, color: "#1f3a5f",
+    label: "Horizontal bar chart: top export markets 2024 — United States $144.2bn, China $137.6bn, South Korea about $44bn" });
+
+  vbarChart("cpi-chart", CPI_BARS.map(function (d) {
+    return { label: d.label, value: d.value, display: d.display, sub: d.full };
+  }), { height: 150, color: "#1f3a5f",
+    yFmt: function (v) { return (v > 0 ? "+" : "") + v + "%"; },
+    label: "Bar chart: CPI 2024 — headline +2.7%, core +2.5%, core-core +2.4%" });
 </script>
 </body>
 </html>

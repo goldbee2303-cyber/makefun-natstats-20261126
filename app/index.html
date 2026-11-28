@@ -29,26 +29,26 @@
 <main>
   <div class="wrap">
     <h1 class="page-title">Japan at a glance</h1>
-    <p class="lede">Capital Tokyo. Currency: Japanese yen (JPY). Government: constitutional monarchy with a parliamentary system. Population rank: 11th–12th in the world. Every figure on this site is shown with its source and year — nothing is estimated.</p>
+    <p class="lede">Capital Tokyo. Currency: Japanese yen (JPY). Government: constitutional monarchy. Population rank: 11th–12th in the world. All figures sourced.</p>
 
     <section aria-label="Key indicators">
-      <div class="cards" id="headline-cards"></div>
+      <div class="cards compact" id="headline-cards"></div>
     </section>
 
-    <section class="panel" aria-labelledby="pop-trend-h">
+    <section class="panel compact" aria-labelledby="pop-trend-h">
       <h2 id="pop-trend-h">Population trend, 2015–2024</h2>
       <div class="chart" id="pop-trend-chart"></div>
-      <p class="chart-note">Source: World Bank, World Development Indicators (SP.POP.TOTL, mid-year). This series is used for the trend because it is a single consistent 10-year series. It differs slightly from the Statistics Bureau's 1-October estimates (2024: 123,975,371 vs 123,802,000) because of reference date and revision vintage — the two series are never mixed.</p>
+      <p class="chart-note">Source: World Bank, World Development Indicators (SP.POP.TOTL, mid-year) — one consistent 10-year series. It differs slightly from the Statistics Bureau's 1-October estimates (2024: 123,975,371 vs 123,802,000) by reference date and revision vintage; the two series are never mixed.</p>
     </section>
 
     <div class="grid-2">
-      <section class="panel" aria-labelledby="gdp-sector-h">
+      <section class="panel compact" aria-labelledby="gdp-sector-h">
         <h2 id="gdp-sector-h">GDP by sector, 2024</h2>
         <div class="chart" id="gdp-donut"></div>
-        <p class="chart-note">Source: World Bank WDI, value added by sector (% of GDP), 2024. The three shares sum to 99.2%; the remaining ~0.8% is taxes less subsidies on products and is shown as the residual slice. Manufacturing (18.8% of GDP) is a subset of industry.</p>
+        <p class="chart-note">Source: World Bank WDI, value added by sector (% of GDP), 2024. Shares sum to 99.2%; the residual ~0.8% is taxes less subsidies. Manufacturing (18.8%) is a subset of industry.</p>
       </section>
 
-      <section class="panel" aria-labelledby="age-h">
+      <section class="panel compact" aria-labelledby="age-h">
         <h2 id="age-h">Age structure, 1 Oct 2024</h2>
         <div class="chart" id="age-chart"></div>
         <p class="chart-note">Source: Statistics Bureau of Japan, Current Population Estimates. 29.3% of the population is aged 65 or older; 11.2% is under 15.</p>
@@ -107,9 +107,9 @@
     wrap.appendChild(card);
   });
 
-  lineChart("pop-trend-chart", POP_TREND, { label: "Line chart: Japan's population fell from 127.1 million in 2015 to 124.0 million in 2024" });
-  donutChart("gdp-donut", GDP_SECTORS, { label: "Donut chart: services 71.4%, industry 26.8%, agriculture 1.0% of GDP in 2024" });
-  ageBarChart("age-chart", AGE_STRUCTURE, { label: "Bar chart: ages 0 to 14, 11.2%; ages 15 to 64, 59.6%; ages 65 and over, 29.3%" });
+  lineChart("pop-trend-chart", POP_TREND, { height: 130, label: "Line chart: Japan's population fell from 127.1 million in 2015 to 124.0 million in 2024" });
+  donutChart("gdp-donut", GDP_SECTORS, { height: 150, label: "Donut chart: services 71.4%, industry 26.8%, agriculture 1.0% of GDP in 2024" });
+  ageBarChart("age-chart", AGE_STRUCTURE, { height: 170, label: "Bar chart: ages 0 to 14, 11.2%; ages 15 to 64, 59.6%; ages 65 and over, 29.3%" });
 </script>
 </body>
 </html>

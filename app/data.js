@@ -14,11 +14,11 @@ const JAPAN = {
 };
 
 const HEADLINE = [
-  { key: "population", label: "Population", value: "123,802,000", sub: "123.802 million — down 550,000 (−0.44%) on 2023, 14th consecutive annual decrease", year: "1 Oct 2024", source: "Statistics Bureau of Japan, Current Population Estimates" },
-  { key: "gdp", label: "GDP, nominal", value: "$4.02 trillion", sub: "¥609.29 trillion (Cabinet Office first release); IMF puts it at $4.19 trillion — see Economy page", year: "2024", source: "World Bank WDI; Cabinet Office" },
+  { key: "population", label: "Population", value: "123,802,000", sub: "123.802 million — down 550,000 (−0.44%) on 2023, 14th straight fall", year: "1 Oct 2024", source: "Statistics Bureau of Japan, Population Estimates" },
+  { key: "gdp", label: "GDP, nominal", value: "$4.02 trillion", sub: "¥609.29 trillion (Cabinet Office first release); IMF: $4.19 trillion", year: "2024", source: "World Bank WDI; Cabinet Office" },
   { key: "gdppc", label: "GDP per capita", value: "$32,465", sub: "$52,364 at purchasing-power parity (PPP); IMF: ~$33,960", year: "2024", source: "World Bank WDI" },
   { key: "unemployment", label: "Unemployment rate", value: "2.5%", sub: "Annual average; 1.76 million unemployed; lowest since 2019", year: "2024", source: "Statistics Bureau of Japan, Labour Force Survey" },
-  { key: "poverty", label: "Relative poverty rate", value: "15.4%", sub: "Income year 2021 (latest official); threshold ¥1.27m/yr — 50% of median; child poverty 11.5%", year: "2021", source: "MHLW, Comprehensive Survey of Living Conditions 2022" },
+  { key: "poverty", label: "Relative poverty rate", value: "15.4%", sub: "Income year 2021 (latest official); threshold ¥1.27m/yr; child 11.5%", year: "2021", source: "MHLW, Living Conditions Survey 2022" },
   { key: "inflation", label: "Inflation (CPI, all items)", value: "+2.7%", sub: "Annual average; index 108.5 (2020=100). Core +2.5%, core-core +2.4%", year: "2024", source: "Statistics Bureau of Japan, CPI Annual Report" }
 ];
 
@@ -84,7 +84,11 @@ const GDP_SECTORS = [
 const GDP_SECTORS_SOURCE = "World Bank WDI, value added by sector (% of GDP), 2024";
 const MANUFACTURING = { value: "18.8%", note: "manufacturing, a subset of industry", year: "2024", source: "World Bank WDI" };
 const GDP_EXTRA = {
-  realGrowth: "+0.1%", realGrowthSource: "World Bank WDI; Cabinet Office first release",
+  // 2024 real growth is −0.2% on the current World Bank vintage (WDI last
+  // updated 11 Nov 2026). The Cabinet Office first release (Feb 2025) gave
+  // +0.1%; later revisions put 2024 at −0.2%. The chart series uses the
+  // current vintage throughout — see GDP_GROWTH below.
+  realGrowth: "−0.2%", realGrowthNote: "Current World Bank vintage; Cabinet Office first release (Feb 2025) gave +0.1%", realGrowthSource: "World Bank WDI (NY.GDP.MKTP.KD.ZG)",
   gdpYen: "¥609.29 trillion", gdpYenNote: "Cabinet Office first annual release (Feb 2025); later annual revisions are higher — the yen figure is vintage-sensitive, not final",
   gdpUsd: "$4.02 trillion", gdpUsdNote: "World Bank WDI; IMF WEO (Oct 2026) puts it at $4.19 trillion — the difference is the exchange-rate conversion, not different yen GDP",
   gdpPcPpp: "$52,364", year: "2024"
@@ -92,20 +96,25 @@ const GDP_EXTRA = {
 
 const TRADE = {
   headline: {
-    exportsYen: "¥107.912 trillion", exportsYenChange: "+6.2% YoY — record high",
-    importsYen: "¥112.424 trillion", importsYenChange: "+1.8% YoY",
-    balanceYen: "−¥5.3325 trillion", balanceNote: "goods trade deficit, 4th straight year",
+    // 2024 yen figures are the Statistical Handbook of Japan 2026,
+    // Table 11.1 (MOF Trade Statistics, customs basis). The provisional
+    // January-2025 release gave exports ¥107.912tn and imports ¥112.424tn;
+    // the Handbook series is used consistently for the 2015–2024 chart.
+    exportsYen: "¥107.088 trillion", exportsYenChange: "+6.2% YoY — record high",
+    importsYen: "¥112.716 trillion", importsYenChange: "+2.1% YoY",
+    balanceYen: "−¥5.628 trillion", balanceNote: "goods trade deficit, 4th straight year",
     exportsUsd: "$707.0 billion", importsUsd: "$743.5 billion", balanceUsd: "−$36.5 billion",
     exportsGands: "$921.0 billion", exportsGandsNote: "goods & services — 22.0% of GDP",
     importsGands: "$958.4 billion",
     fx: "¥150.97 per US$ (2024 average, MOF)"
   },
-  mofYear: "2024 (calendar year)", mofSource: "Ministry of Finance, Trade Statistics of Japan 2024 (customs basis)",
+  mofYear: "2024 (calendar year)", mofSource: "Ministry of Finance, Trade Statistics of Japan 2024, via Statistical Handbook of Japan 2026, Table 11.1 (customs basis)",
+  mofVintageNote: "Provisional January-2025 release gave exports ¥107.912tn, imports ¥112.424tn, balance −¥5.3325tn; the Handbook figures above are used consistently with the 2015–2024 series.",
   wbSource: "World Bank WDI, merchandise trade (TX.VAL.MRCH.CD.WT / TM.VAL.MRCH.CD.WT)",
   partners: [
-    { rank: 1, market: "United States", value: "$144.2 billion", note: "¥21.30 trillion, +5.1% YoY", share: "19.0%" },
-    { rank: 2, market: "China", value: "$137.6 billion", note: "", share: "18.1%" },
-    { rank: 3, market: "South Korea", value: "about $44 billion", note: "", share: "6.2%" }
+    { rank: 1, market: "United States", value: "$144.2 billion", num: 144.2, note: "¥21.30 trillion, +5.1% YoY", share: "19.0%" },
+    { rank: 2, market: "China", value: "$137.6 billion", num: 137.6, note: "", share: "18.1%" },
+    { rank: 3, market: "South Korea", value: "about $44 billion", num: 44, note: "", share: "6.2%" }
   ],
   partnersNote: "Export markets, goods, 2024, customs basis. China is also Japan's largest source of imports (about $165 billion; aggregators differ, so only the ranking is quoted). Source: MOF Trade Statistics.",
   goods: [
@@ -186,3 +195,92 @@ const PREF_NOTES = [
 
 function density(p) { return p.pop / p.area; }
 function fmt(n) { return n.toLocaleString("en-US"); }
+
+// ---- New annual series 2015–2024 (research-japan.md, added 28 Nov 2026) ----
+// Each series comes from ONE consistent source for all ten years. Chart
+// helpers in charts.js are generic: new series can be added here and drawn
+// with lineChart / multiLineChart / vbarChart without touching charts.js.
+
+// Real GDP growth, annual % — World Bank WDI NY.GDP.MKTP.KD.ZG, fetched
+// from the World Bank API 28 Nov 2026 (API lastupdated 2026-11-11).
+// 2024 is −0.2% on this current vintage (first release Feb 2025: +0.1%).
+const GDP_GROWTH = [
+  { year: 2015, growth: 1.8 }, { year: 2016, growth: 0.7 },
+  { year: 2017, growth: 1.6 }, { year: 2018, growth: 0.8 },
+  { year: 2019, growth: -0.3 }, { year: 2020, growth: -4.3 },
+  { year: 2021, growth: 3.6 }, { year: 2022, growth: 1.3 },
+  { year: 2023, growth: 0.7 }, { year: 2024, growth: -0.2 }
+];
+const GDP_GROWTH_SOURCE = "World Bank WDI (NY.GDP.MKTP.KD.ZG), current vintage";
+
+// Live births & deaths — MHLW Vital Statistics, Japanese nationals in
+// Japan only. 2015–2023 confirmed counts; 2024 preliminary
+// (confirmed 2024: 686,173 births, 1,605,378 deaths).
+const BIRTHS_DEATHS = [
+  { year: 2015, births: 1005721, deaths: 1290510, natural: -284789 },
+  { year: 2016, births: 977242, deaths: 1308158, natural: -330916 },
+  { year: 2017, births: 946146, deaths: 1340567, natural: -394421 },
+  { year: 2018, births: 918397, deaths: 1362482, natural: -444085 },
+  { year: 2019, births: 865239, deaths: 1381093, natural: -515854 },
+  { year: 2020, births: 840832, deaths: 1372648, natural: -531816 },
+  { year: 2021, births: 811604, deaths: 1439809, natural: -628205 },
+  { year: 2022, births: 770759, deaths: 1569050, natural: -798291 },
+  { year: 2023, births: 727277, deaths: 1575936, natural: -848659 },
+  { year: 2024, births: 686061, deaths: 1605298, natural: -919237 }
+];
+const BIRTHS_DEATHS_SOURCE = "MHLW, Vital Statistics of Japan (Japanese nationals in Japan only)";
+
+// Total fertility rate — MHLW Vital Statistics (same source table as above).
+const TFR_SERIES = [
+  { year: 2015, tfr: 1.451 }, { year: 2016, tfr: 1.442 },
+  { year: 2017, tfr: 1.428 }, { year: 2018, tfr: 1.416 },
+  { year: 2019, tfr: 1.361 }, { year: 2020, tfr: 1.330 },
+  { year: 2021, tfr: 1.303 }, { year: 2022, tfr: 1.257 },
+  { year: 2023, tfr: 1.201 }, { year: 2024, tfr: 1.147 }
+];
+const TFR_SOURCE = "MHLW, Vital Statistics of Japan";
+
+// Goods exports & imports, billion yen — MOF Trade Statistics, customs
+// basis (exports FOB, imports CIF), via Statistical Handbook of Japan
+// 2026, Table 11.1. Surplus years: 2016, 2017, 2020 only.
+const TRADE_SERIES = [
+  { year: 2015, exports: 75614, imports: 78406, balance: -2792 },
+  { year: 2016, exports: 70036, imports: 66042, balance: 3994 },
+  { year: 2017, exports: 78286, imports: 75379, balance: 2907 },
+  { year: 2018, exports: 81479, imports: 82703, balance: -1225 },
+  { year: 2019, exports: 76932, imports: 78600, balance: -1668 },
+  { year: 2020, exports: 68399, imports: 68011, balance: 388 },
+  { year: 2021, exports: 83091, imports: 84875, balance: -1784 },
+  { year: 2022, exports: 98174, imports: 118503, balance: -20330 },
+  { year: 2023, exports: 100873, imports: 110395, balance: -9522 },
+  { year: 2024, exports: 107088, imports: 112716, balance: -5628 }
+];
+const TRADE_SERIES_SOURCE = "Ministry of Finance, Trade Statistics, via Statistical Handbook of Japan 2026, Table 11.1";
+
+// CPI inflation by measure, 2024 — Statistics Bureau of Japan, CPI Annual
+// Report 2024 (index 2020=100: all items 108.5; core 107.9; core-core 107.0).
+const CPI_BARS = [
+  { label: "Headline", full: "All items", value: 2.7, display: "+2.7%" },
+  { label: "Core", full: "Less fresh food", value: 2.5, display: "+2.5%" },
+  { label: "Core-core", full: "Less fresh food and energy", value: 2.4, display: "+2.4%" }
+];
+const CPI_SOURCE = "Statistics Bureau of Japan, CPI Annual Report 2024";
+
+// Life expectancy at birth, years — MHLW, Abridged Life Tables 2024.
+const LIFE_BARS = [
+  { label: "Women", value: 87.13, display: "87.13 years" },
+  { label: "Men", value: 81.09, display: "81.09 years" },
+  { label: "Both sexes", value: 84.04, display: "84.04 years" }
+];
+const LIFE_SOURCE = "MHLW, Abridged Life Tables 2024";
+
+// Tertiary attainment vs OECD average, % — OECD, Education at a Glance 2025.
+const EDUCATION_GROUPS = [
+  { label: "Ages 25–34", bars: [
+    { label: "Japan", value: 66, color: "#1f3a5f" },
+    { label: "OECD average", value: 48, color: "#d9a441" } ] },
+  { label: "Ages 25–64", bars: [
+    { label: "Japan", value: 57, color: "#1f3a5f" },
+    { label: "OECD average", value: 42, color: "#d9a441" } ] }
+];
+const EDUCATION_SOURCE = "OECD, Education at a Glance 2025";

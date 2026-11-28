@@ -1,7 +1,12 @@
 // Hand-written inline SVG chart builders. No library, no external assets.
+// All builders are generic: they take data arrays, so a new verified series
+// only needs a data constant (data.js) and one call in the page — no new
+// chart code. Palette: navy #1f3a5f, red #c0392b, gold #d9a441, system font.
 (function () {
   const NS = "http" + "://" + "www.w3.org/2000/svg"; // SVG namespace identifier (never fetched)
   const INK = "#1f3a5f";
+  const RED = "#c0392b";
+  const GOLD = "#d9a441";
   const GRID = "#dbe3ec";
   const MUTED = "#5b6b7d";
 
@@ -24,44 +29,221 @@
   }
   function niceNum(v) { return (v / 1e6).toFixed(1) + "m"; }
 
-  // Line chart of population trend.
+  // "Nice" axis ticks: step is 1, 2 or 5 x 10^n, covering [lo, hi].
+  function niceTicks(lo, hi, count) {
+    if (hi <= lo) { hi = lo + 1; }
+    const raw = (hi - lo) / Math.max(count - 1, 1);
+    const mag = Math.pow(10, Math.floor(Math.log10(raw)));
+    const norm = raw / mag;
+    const step = (norm <= 1.5 ? 1 : norm <= 3 ? 2 : norm <= 7 ? 5 : 10) * mag;
+    const ticks = [];
+    for (let v = Math.ceil(lo / step) * step; v <= hi + step * 1e-9; v += step) {
+      ticks.push(Math.round(v / step) * step);
+    }
+    return ticks;
+  }
+  function padRange(vals, frac) {
+    const min = Math.min.apply(null, vals), max = Math.max.apply(null, vals);
+    const span = (max - min) || Math.abs(max) || 1;
+    return [min - span * frac, max + span * frac];
+  }
+
+  // Line chart (single series). opts: height, yFmt, valueFmt, label.
   window.lineChart = function (containerId, data, opts) {
+    opts = opts || {};
     const c = document.getElementById(containerId);
     if (!c) return;
-    const W = 640, H = 300, padL = 52, padR = 16, padT = 18, padB = 34;
-    const vals = data.map(d => d.pop);
-    const min = Math.min.apply(null, vals), max = Math.max.apply(null, vals);
-    const lo = min - (max - min) * 0.15, hi = max + (max - min) * 0.15;
+    const W = opts.width || 640, H = opts.height || 300, padL = 52, padR = 16, padT = 18, padB = 34;
+    const yFmt = opts.yFmt || niceNum, valueFmt = opts.valueFmt || niceNum;
+    const vals = data.map(d => d.pop != null ? d.pop : d.value);
+    const range = padRange(vals, 0.15);
+    const lo = range[0], hi = range[1];
     const x = i => padL + (i * (W - padL - padR)) / (data.length - 1);
     const y = v => padT + (1 - (v - lo) / (hi - lo)) * (H - padT - padB);
-    const s = svg(W, H, "0 0 " + W + " " + H, opts.label || "Population trend line chart");
-    // gridlines + y labels
-    for (let t = 0; t <= 4; t++) {
-      const v = lo + (hi - lo) * t / 4;
+    const s = svg(W, H, "0 0 " + W + " " + H, opts.label || "Line chart");
+    niceTicks(lo, hi, 5).forEach(v => {
       const yy = y(v);
       s.appendChild(el("line", { x1: padL, x2: W - padR, y1: yy, y2: yy, stroke: GRID, "stroke-width": 1 }));
-      s.appendChild(el("text", { x: padL - 8, y: yy + 4, "text-anchor": "end", "font-size": 11, fill: MUTED }, niceNum(v)));
-    }
-    const pts = data.map((d, i) => x(i).toFixed(1) + "," + y(d.pop).toFixed(1)).join(" ");
-    s.appendChild(el("polyline", { points: pts, fill: "none", stroke: "#c0392b", "stroke-width": 2.5, "stroke-linejoin": "round", "stroke-linecap": "round" }));
+      s.appendChild(el("text", { x: padL - 8, y: yy + 4, "text-anchor": "end", "font-size": 11, fill: MUTED }, yFmt(v)));
+    });
+    const pts = data.map((d, i) => x(i).toFixed(1) + "," + y(d.pop != null ? d.pop : d.value).toFixed(1)).join(" ");
+    s.appendChild(el("polyline", { points: pts, fill: "none", stroke: RED, "stroke-width": 2.5, "stroke-linejoin": "round", "stroke-linecap": "round" }));
     data.forEach((d, i) => {
-      s.appendChild(el("circle", { cx: x(i), cy: y(d.pop), r: 3.5, fill: "#c0392b", stroke: "#fff", "stroke-width": 1.5 }));
+      const v = d.pop != null ? d.pop : d.value;
+      s.appendChild(el("circle", { cx: x(i), cy: y(v), r: 3.5, fill: RED, stroke: "#fff", "stroke-width": 1.5 }));
       if (i % 2 === 0 || i === data.length - 1) {
         s.appendChild(el("text", { x: x(i), y: H - 12, "text-anchor": "middle", "font-size": 11, fill: MUTED }, String(d.year)));
       }
     });
     // first/last values
-    s.appendChild(el("text", { x: x(0), y: y(data[0].pop) - 10, "text-anchor": "middle", "font-size": 12, "font-weight": 700, fill: INK }, niceNum(data[0].pop)));
-    s.appendChild(el("text", { x: W - padR, y: y(data[data.length - 1].pop) - 10, "text-anchor": "end", "font-size": 12, "font-weight": 700, fill: INK }, niceNum(data[data.length - 1].pop)));
+    const v0 = data[0].pop != null ? data[0].pop : data[0].value;
+    const vN = data[data.length - 1].pop != null ? data[data.length - 1].pop : data[data.length - 1].value;
+    s.appendChild(el("text", { x: x(0), y: y(v0) - 10, "text-anchor": "middle", "font-size": 12, "font-weight": 700, fill: INK }, valueFmt(v0)));
+    s.appendChild(el("text", { x: W - padR, y: y(vN) - 10, "text-anchor": "end", "font-size": 12, "font-weight": 700, fill: INK }, valueFmt(vN)));
     c.innerHTML = "";
     c.appendChild(s);
   };
 
-  // Donut chart of GDP by sector.
-  window.donutChart = function (containerId, data, opts) {
+  // Multi-line chart (two or more series on shared axes).
+  // series: [{ name, color, points: [{ x, y }] }]. opts: width, height,
+  // yFmt, valueFmt, label. At each end, the higher series labels above its
+  // point and the lower one below, so end labels never collide.
+  window.multiLineChart = function (containerId, series, opts) {
+    opts = opts || {};
     const c = document.getElementById(containerId);
     if (!c) return;
-    const W = 460, H = 300, cx = 150, cy = 150, R = 105, r = 62;
+    const W = opts.width || 640, H = opts.height || 260, padL = 56, padR = 16, padT = 30, padB = 34;
+    const yFmt = opts.yFmt || niceNum, valueFmt = opts.valueFmt || niceNum;
+    const allY = [];
+    series.forEach(sr => sr.points.forEach(p => allY.push(p.y)));
+    const xs = series[0].points.map(p => p.x);
+    const range = padRange(allY, 0.12);
+    const lo = range[0], hi = range[1];
+    const x = i => padL + (i * (W - padL - padR)) / (xs.length - 1);
+    const y = v => padT + (1 - (v - lo) / (hi - lo)) * (H - padT - padB);
+    const s = svg(W, H, "0 0 " + W + " " + H, opts.label || "Multi-line chart");
+    niceTicks(lo, hi, 5).forEach(v => {
+      const yy = y(v);
+      s.appendChild(el("line", { x1: padL, x2: W - padR, y1: yy, y2: yy, stroke: GRID, "stroke-width": 1 }));
+      s.appendChild(el("text", { x: padL - 8, y: yy + 4, "text-anchor": "end", "font-size": 11, fill: MUTED }, yFmt(v)));
+    });
+    // legend, top right
+    let lx = W - padR;
+    series.slice().reverse().forEach(sr => {
+      const tw = sr.name.length * 6.4 + 26;
+      lx -= tw;
+      s.appendChild(el("line", { x1: lx, x2: lx + 18, y1: 12, y2: 12, stroke: sr.color, "stroke-width": 2.5 }));
+      s.appendChild(el("circle", { cx: lx + 9, cy: 12, r: 3, fill: sr.color }));
+      s.appendChild(el("text", { x: lx + 22, y: 16, "font-size": 11, "font-weight": 700, fill: INK }, sr.name));
+    });
+    series.forEach((sr, si) => {
+      const pts = sr.points.map((p, i) => x(i).toFixed(1) + "," + y(p.y).toFixed(1)).join(" ");
+      s.appendChild(el("polyline", { points: pts, fill: "none", stroke: sr.color, "stroke-width": 2.5, "stroke-linejoin": "round", "stroke-linecap": "round" }));
+      sr.points.forEach((p, i) => {
+        s.appendChild(el("circle", { cx: x(i), cy: y(p.y), r: 3, fill: sr.color, stroke: "#fff", "stroke-width": 1.5 }));
+      });
+      // End labels: the higher series at each end labels above its point,
+      // the lower one below — so the two end labels never collide. The first
+      // labels are start-anchored at the first point so they never run left
+      // over the y-axis labels.
+      const firstMax = Math.max.apply(null, series.map(s2 => s2.points[0].y));
+      const lastMax = Math.max.apply(null, series.map(s2 => s2.points[s2.points.length - 1].y));
+      const aboveFirst = sr.points[0].y === firstMax;
+      const aboveLast = sr.points[sr.points.length - 1].y === lastMax;
+      const y0 = sr.points[0].y, yN = sr.points[sr.points.length - 1].y;
+      s.appendChild(el("text", { x: x(0), y: aboveFirst ? y(y0) - 9 : y(y0) + 20, "text-anchor": "start", "font-size": 11, "font-weight": 700, fill: sr.color }, valueFmt(y0)));
+      s.appendChild(el("text", { x: W - padR, y: aboveLast ? y(yN) - 9 : y(yN) + 20, "text-anchor": "end", "font-size": 11, "font-weight": 700, fill: sr.color }, valueFmt(yN)));
+    });
+    xs.forEach((xv, i) => {
+      if (i % 2 === 0 || i === xs.length - 1) {
+        s.appendChild(el("text", { x: x(i), y: H - 12, "text-anchor": "middle", "font-size": 11, fill: MUTED }, String(xv)));
+      }
+    });
+    c.innerHTML = "";
+    c.appendChild(s);
+  };
+
+  // Generic vertical bar chart. Handles negative values: the zero line is
+  // drawn, positive bars rise from it (posColor) and negative bars hang
+  // below it (negColor). items: [{ label, value, display, color? }].
+  // opts: width, height, max (scale ceiling), yFmt, color, negColor, label.
+  window.vbarChart = function (containerId, items, opts) {
+    opts = opts || {};
+    const c = document.getElementById(containerId);
+    if (!c) return;
+    const W = opts.width || 560, H = opts.height || 240, padL = 52, padR = 16, padT = 26, padB = 40;
+    const yFmt = opts.yFmt || (v => (v > 0 ? "+" : "") + v);
+    const vals = items.map(d => d.value);
+    const lo = Math.min(0, Math.min.apply(null, vals));
+    let hi = Math.max(0, Math.max.apply(null, vals));
+    if (opts.max != null) hi = opts.max;
+    hi = hi * 1.12;
+    const y = v => padT + (1 - (v - lo) / (hi - lo)) * (H - padT - padB);
+    const y0 = y(0);
+    const slot = (W - padL - padR) / items.length;
+    const bw = Math.min(72, slot * 0.62);
+    const s = svg(W, H, "0 0 " + W + " " + H, opts.label || "Vertical bar chart");
+    niceTicks(lo, hi, 5).forEach(v => {
+      const yy = y(v);
+      s.appendChild(el("line", { x1: padL, x2: W - padR, y1: yy, y2: yy, stroke: v === 0 ? "#9aa9bb" : GRID, "stroke-width": v === 0 ? 1.5 : 1 }));
+      s.appendChild(el("text", { x: padL - 8, y: yy + 4, "text-anchor": "end", "font-size": 11, fill: MUTED }, yFmt(v)));
+    });
+    const palette = [INK, RED, GOLD];
+    items.forEach((d, i) => {
+      const cx = padL + slot * i + slot / 2;
+      const barTop = y(Math.max(d.value, 0)), barBot = y(Math.min(d.value, 0));
+      const color = d.color || (opts.colors ? opts.colors[i % opts.colors.length] : null) ||
+        (d.value < 0 ? (opts.negColor || RED) : (opts.color || palette[i % palette.length]));
+      s.appendChild(el("rect", { x: cx - bw / 2, y: barTop, width: bw, height: Math.max(barBot - barTop, 1), fill: color, rx: 3 }));
+      // Value label: above the bar for positive values; for a tall negative
+      // bar, white inside the bar near its foot (a label below it would hit
+      // the x-axis labels); for a short negative bar, just below the bar.
+      const negTall = d.value < 0 && (barBot - barTop) > 28;
+      const ly = d.value < 0 ? (negTall ? barBot - 8 : barBot + 16) : barTop - 8;
+      const lfill = negTall ? "#fff" : INK;
+      s.appendChild(el("text", { x: cx, y: ly, "text-anchor": "middle", "font-size": 12, "font-weight": 700, fill: lfill }, d.display != null ? d.display : String(d.value)));
+      s.appendChild(el("text", { x: cx, y: H - 22, "text-anchor": "middle", "font-size": 12, fill: INK }, d.label));
+      if (d.sub) {
+        s.appendChild(el("text", { x: cx, y: H - 8, "text-anchor": "middle", "font-size": 10, fill: MUTED }, d.sub));
+      }
+    });
+    c.innerHTML = "";
+    c.appendChild(s);
+  };
+
+  // Generic grouped bar chart: groups of 2+ series side by side.
+  // groups: [{ label, bars: [{ label, value, color, display? }] }].
+  // opts: width, height, max, yFmt, label.
+  window.groupedBarChart = function (containerId, groups, opts) {
+    opts = opts || {};
+    const c = document.getElementById(containerId);
+    if (!c) return;
+    const W = opts.width || 560, H = opts.height || 240, padL = 44, padR = 16, padT = 30, padB = 40;
+    const yFmt = opts.yFmt || (v => v + "%");
+    const allVals = [];
+    groups.forEach(g => g.bars.forEach(b => allVals.push(b.value)));
+    let hi = Math.max.apply(null, allVals) * 1.18;
+    if (opts.max != null) hi = opts.max;
+    const y = v => padT + (1 - v / hi) * (H - padT - padB);
+    const s = svg(W, H, "0 0 " + W + " " + H, opts.label || "Grouped bar chart");
+    niceTicks(0, hi, 5).forEach(v => {
+      const yy = y(v);
+      s.appendChild(el("line", { x1: padL, x2: W - padR, y1: yy, y2: yy, stroke: GRID, "stroke-width": 1 }));
+      s.appendChild(el("text", { x: padL - 8, y: yy + 4, "text-anchor": "end", "font-size": 11, fill: MUTED }, yFmt(v)));
+    });
+    // legend from the first group's bar labels
+    let lx = W - padR;
+    groups[0].bars.slice().reverse().forEach(b => {
+      const tw = b.label.length * 6.4 + 26;
+      lx -= tw;
+      s.appendChild(el("rect", { x: lx, y: 4, width: 12, height: 12, fill: b.color || INK }));
+      s.appendChild(el("text", { x: lx + 16, y: 15, "font-size": 11, "font-weight": 700, fill: INK }, b.label));
+    });
+    const nSeries = groups[0].bars.length;
+    const slot = (W - padL - padR) / groups.length;
+    const bw = Math.min(64, (slot * 0.7) / nSeries);
+    groups.forEach((g, gi) => {
+      const gx = padL + slot * gi;
+      const groupW = bw * nSeries + 6 * (nSeries - 1);
+      g.bars.forEach((b, bi) => {
+        const bx = gx + (slot - groupW) / 2 + bi * (bw + 6);
+        const bh = (b.value / hi) * (H - padT - padB);
+        s.appendChild(el("rect", { x: bx, y: H - padB - bh, width: bw, height: bh, fill: b.color || INK, rx: 3 }));
+        s.appendChild(el("text", { x: bx + bw / 2, y: H - padB - bh - 7, "text-anchor": "middle", "font-size": 12, "font-weight": 700, fill: INK }, b.display != null ? b.display : b.value + "%"));
+      });
+      s.appendChild(el("text", { x: gx + slot / 2, y: H - 12, "text-anchor": "middle", "font-size": 12, fill: INK }, g.label));
+    });
+    c.innerHTML = "";
+    c.appendChild(s);
+  };
+
+  // Donut chart of GDP by sector. opts: height, label.
+  window.donutChart = function (containerId, data, opts) {
+    opts = opts || {};
+    const c = document.getElementById(containerId);
+    if (!c) return;
+    const W = opts.width || 460, H = opts.height || 300;
+    const cx = 150, cy = H / 2, R = Math.min(105, H / 2 - 12), r = R * 0.59;
     const total = data.reduce((a, d) => a + d.share, 0);
     const colors = ["#1f3a5f", "#c0392b", "#d9a441", "#9aa9bb"];
     const s = svg(W, H, "0 0 " + W + " " + H, opts.label || "GDP by sector donut chart");
@@ -103,30 +285,37 @@
     c.appendChild(s);
   };
 
-  // Horizontal bar chart (top N prefectures by population, or any items).
+  // Generic horizontal bar chart. items: [{ label, value, display, color? }].
+  // opts: width, padL, padR, rowH, barH, max, color, colors, fontSize, label.
   window.hbarChart = function (containerId, items, opts) {
+    opts = opts || {};
     const c = document.getElementById(containerId);
     if (!c) return;
-    const rowH = 30, padL = 92, padR = 64, padT = 8;
-    const W = 640, H = padT + items.length * rowH + 8;
-    const max = Math.max.apply(null, items.map(d => d.value));
+    const rowH = opts.rowH || 30, barH = opts.barH || 16;
+    const padL = opts.padL != null ? opts.padL : 92;
+    const padR = opts.padR != null ? opts.padR : 64, padT = 8;
+    const W = opts.width || 640, H = padT + items.length * rowH + 8;
+    const max = opts.max != null ? opts.max : Math.max.apply(null, items.map(d => d.value));
+    const fs = opts.fontSize || 12;
     const s = svg(W, H, "0 0 " + W + " " + H, opts.label || "Horizontal bar chart");
     items.forEach((d, i) => {
       const y = padT + i * rowH;
       const bw = (d.value / max) * (W - padL - padR);
-      s.appendChild(el("text", { x: padL - 8, y: y + 17, "text-anchor": "end", "font-size": 12, fill: INK }, d.label));
-      s.appendChild(el("rect", { x: padL, y: y + 5, width: Math.max(bw, 2), height: 16, fill: opts.color || "#1f3a5f", rx: 2 }));
+      const color = d.color || (opts.colors ? opts.colors[i % opts.colors.length] : null) || opts.color || "#1f3a5f";
+      s.appendChild(el("text", { x: padL - 8, y: y + 17, "text-anchor": "end", "font-size": fs, fill: INK }, d.label));
+      s.appendChild(el("rect", { x: padL, y: y + 5, width: Math.max(bw, 2), height: barH, fill: color, rx: 2 }));
       s.appendChild(el("text", { x: padL + bw + 6, y: y + 17, "font-size": 11, fill: MUTED }, d.display));
     });
     c.innerHTML = "";
     c.appendChild(s);
   };
 
-  // Age-structure bar chart (vertical bars with % labels).
+  // Age-structure bar chart (vertical bars with % labels). opts: height, width.
   window.ageBarChart = function (containerId, data, opts) {
+    opts = opts || {};
     const c = document.getElementById(containerId);
     if (!c) return;
-    const W = 560, H = 260, padL = 16, padR = 16, padT = 26, padB = 46;
+    const W = opts.width || 560, H = opts.height || 260, padL = 16, padR = 16, padT = 26, padB = 46;
     const max = Math.max.apply(null, data.map(d => d.pct));
     const bw = 110, gap = (W - padL - padR - bw * data.length) / (data.length + 1);
     const s = svg(W, H, "0 0 " + W + " " + H, opts.label || "Age structure bar chart");
