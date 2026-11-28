@@ -33,43 +33,48 @@ body {
 a { color: #2b4acb; }
 a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 
-/* Header + pill nav */
+/* Header + pill nav — light floating header (restyle 29 Nov 2026):
+   white bar with a hairline divider, brand left, pill nav right.
+   Active tab stays a solid royal-blue pill. */
 .site-header {
-  background: linear-gradient(135deg, #1c2a68 0%, #24357f 100%);
-  color: #fff;
+  background: #fff;
+  border-bottom: 1px solid var(--line);
   padding: 0;
 }
-.site-header .wrap { max-width: 1100px; margin: 0 auto; padding: 12px 20px 14px; }
-.brand { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.site-header .wrap {
+  max-width: 1100px; margin: 0 auto; padding: 8px 20px;
+  display: flex; align-items: center; gap: 14px 20px; flex-wrap: wrap;
+}
+.brand { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; min-width: 0; }
 .brand .mark {
   display: inline-flex; align-items: center; justify-content: center;
   width: 34px; height: 34px; border-radius: 50%;
   background: linear-gradient(135deg, #4c6ef5, #3b5bdb); color: #fff;
   font-weight: 800; font-size: 18px; flex: 0 0 auto;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, .25);
+  box-shadow: 0 4px 10px rgba(59, 91, 219, .35);
 }
-.brand h1 { font-size: 1.5rem; margin: 0; color: #fff; letter-spacing: .2px; }
-.brand .tagline { font-size: .95rem; color: #c3cdee; margin: 0; }
-nav.main-nav { margin-top: 10px; }
+.brand h1 { font-size: 1.25rem; margin: 0; color: var(--ink); letter-spacing: .2px; white-space: nowrap; }
+.brand .badge { margin-left: 2px; }
+nav.main-nav { margin-left: auto; }
 nav.main-nav ul {
   list-style: none; margin: 0; padding: 0;
-  display: flex; flex-wrap: wrap; gap: 6px;
+  display: flex; flex-wrap: wrap; gap: 4px;
 }
 nav.main-nav a {
-  display: block; padding: 8px 18px; color: #d5ddf5; text-decoration: none;
-  border-radius: 999px; font-weight: 600; font-size: .98rem;
+  display: block; padding: 8px 16px; color: var(--ink-soft); text-decoration: none;
+  border-radius: 999px; font-weight: 600; font-size: .95rem;
 }
-nav.main-nav a:hover { background: rgba(255, 255, 255, .14); color: #fff; }
+nav.main-nav a:hover { background: var(--blue-pale); color: var(--ink); }
 nav.main-nav a[aria-current="page"] {
   background: var(--blue-bright); color: #fff;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, .28);
+  box-shadow: 0 4px 12px rgba(76, 110, 245, .35);
 }
 
 /* Layout */
 .wrap { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
-main { padding: 14px 0 40px; }
+main { padding: 10px 0 40px; }
 h1.page-title { color: var(--ink); font-size: 1.8rem; margin: 0 0 2px; letter-spacing: -.01em; }
-.lede { font-size: 1.05rem; margin: 0 0 12px; max-width: 70ch; }
+.lede { font-size: 1.05rem; margin: 0 0 8px; max-width: 70ch; }
 h2 { color: var(--ink); font-size: 1.25rem; margin: 28px 0 10px; letter-spacing: -.01em; }
 h3 { color: var(--ink); font-size: 1.05rem; margin: 18px 0 8px; }
 p { margin: 0 0 12px; }
@@ -84,38 +89,65 @@ ul.tight li, ol.tight li { margin-bottom: 5px; }
 }
 .badge.on-dark { background: rgba(255, 255, 255, .22); color: #fff; }
 
-/* Stat cards */
+/* Stat cards — restyle 29 Nov 2026: airy bento cards. Structure per card:
+   small label on top, big value + blue delta badge, large sparkline as
+   the visual hero, one short context line, source + year as a small footer.
+   Colours unchanged; red stays reserved for values that are themselves
+   negative. Delta badges are always blue (neutral), never red. */
 .cards {
   display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 14px; margin: 0 0 8px;
+  gap: 12px; margin: 0 0 8px;
 }
-/* Compact single-row strip of six indicator cards (overview + economy):
-   keeps the headline numbers above the fold so charts fit in 900px. */
-.cards.compact { grid-template-columns: repeat(6, 1fr); gap: 10px; }
-.cards.compact .card { padding: 12px 14px; }
-.cards.compact .card .label { font-size: .68rem; letter-spacing: .03em; }
-.cards.compact .card .value { font-size: 1.3rem; }
-.cards.compact .card .sub { font-size: .8rem; line-height: 1.35; }
-.cards.compact .src { font-size: .72rem; }
-@media (max-width: 900px) { .cards.compact { grid-template-columns: repeat(3, 1fr); } }
-@media (max-width: 560px) { .cards.compact { grid-template-columns: repeat(2, 1fr); } }
+/* Bento grid (overview + economy headline cards, population, trade):
+   4 columns; hero cards span 2. Standard cards fill one column. */
+.cards.bento { grid-template-columns: repeat(4, 1fr); }
+.cards.bento .card { display: flex; flex-direction: column; }
+.card.hero { grid-column: span 2; }
+@media (max-width: 900px) {
+  .cards.bento { grid-template-columns: repeat(2, 1fr); }
+  .card.hero { grid-column: span 2; }
+}
+@media (max-width: 560px) {
+  .cards.bento { grid-template-columns: 1fr; }
+  .card.hero { grid-column: span 1; }
+}
 .card {
   background: var(--card); border: 1px solid var(--line); border-radius: 18px;
-  padding: 18px 20px;
+  padding: 16px 22px;
   box-shadow: 0 6px 20px rgba(30, 42, 74, .06);
 }
 /* Mini trend sparkline inside indicator cards. */
 .spark { margin: 6px 0 0; }
-.spark svg { display: block; }
-.spark-range { font-size: .72rem; color: var(--muted); margin: 2px 0 6px; font-variant-numeric: tabular-nums; }
+.spark svg { display: block; width: 100%; height: auto; }
+.spark-range { font-size: .75rem; color: var(--muted); margin: 4px 0 6px; font-variant-numeric: tabular-nums; }
 .spark-range.no-chart { margin-top: 10px; }
-.card .label { font-size: .82rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 0 0 4px; }
-.card .value { font-size: 2rem; font-weight: 800; color: var(--ink); line-height: 1.2; margin: 0 0 4px; }
+.card .label { font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); margin: 0 0 4px; }
+/* Value + delta badge on one row; badge sits next to the number. */
+.value-row { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin: 0 0 2px; }
+.card .value { font-size: 1.8rem; font-weight: 800; color: var(--ink); line-height: 1.15; margin: 0; font-variant-numeric: tabular-nums; }
+.card.hero .value { font-size: 2.2rem; }
 .card .value.red { color: var(--red); }
-.card .sub { font-size: .92rem; margin: 0 0 8px; }
-/* Source line: its own line, small, fully readable — never ellipsised. */
-.src { font-size: .78rem; color: var(--muted); margin: 0; line-height: 1.45; }
+.card .value .unit { font-size: .55em; font-weight: 700; color: var(--muted); }
+/* Delta badge: blue pill, neutral — direction only, never red. */
+.delta {
+  display: inline-flex; align-items: center; gap: 3px;
+  font-size: .78rem; font-weight: 700; white-space: nowrap;
+  color: #2b4acb; background: var(--blue-pale);
+  padding: 3px 10px; border-radius: 999px; font-variant-numeric: tabular-nums;
+}
+.card .sub { font-size: .9rem; margin: 0 0 8px; line-height: 1.4; }
+/* Source footer: hairline above, small, always present on every card. */
+.src { font-size: .78rem; color: var(--muted); margin: auto 0 0; padding-top: 7px; border-top: 1px solid var(--line); line-height: 1.45; }
 .src b { color: var(--muted); font-weight: 600; }
+/* Mini comparison bars inside a card (life expectancy, education, area,
+   women/men split). Values already on the site; widths computed from them. */
+.mini-bars { margin: 8px 0 8px; display: grid; gap: 9px; }
+.mini-bar-row { display: grid; grid-template-columns: 92px 1fr 74px; align-items: center; gap: 10px; font-size: .82rem; }
+.mini-bar-row .mb-label { color: var(--ink-soft); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mini-bar-row .mb-track { height: 8px; border-radius: 999px; background: var(--blue-pale); overflow: hidden; }
+.mini-bar-row .mb-fill { display: block; height: 100%; border-radius: 999px; background: var(--blue); }
+.mini-bar-row .mb-fill.soft { background: #a5b4fc; }
+.mini-bar-row .mb-val { text-align: right; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
 
 /* Blue-gradient highlight card (overview): our own insight + age-structure
    progress bars. White text on royal blue; no borrowed copy. */
@@ -143,8 +175,8 @@ ul.tight li, ol.tight li { margin-bottom: 5px; }
 .panel h2 { margin-top: 0; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
 .panel h2 .badge { margin-left: 8px; }
 /* Compact panel: tighter padding + smaller heading, for above-the-fold charts. */
-.panel.compact { padding: 12px 18px; margin-bottom: 12px; }
-.panel.compact h2 { font-size: 1.12rem; margin-bottom: 2px; padding-bottom: 6px; }
+.panel.compact { padding: 10px 18px; margin-bottom: 12px; }
+.panel.compact h2 { font-size: 1.12rem; margin-bottom: 2px; padding-bottom: 4px; }
 .panel.compact .chart-note { margin-top: 6px; }
 .panel .chart { max-width: 680px; margin: 0 auto; }
 .panel.wide .chart { max-width: 860px; }
@@ -195,9 +227,15 @@ hr.soft { border: 0; border-top: 1px solid var(--line); margin: 26px 0; }
 
 @media (max-width: 560px) {
   body { font-size: 15px; }
-  .brand h1 { font-size: 1.3rem; }
-  nav.main-nav a { padding: 8px 13px; font-size: .92rem; }
+  .site-header .wrap { padding: 10px 16px; gap: 10px 12px; }
+  .brand h1 { font-size: 1.15rem; }
+  nav.main-nav { margin-left: 0; flex-basis: 100%; }
+  nav.main-nav ul { gap: 4px; }
+  nav.main-nav a { padding: 7px 13px; font-size: .9rem; }
+  .card { padding: 18px 20px; }
   .card .value { font-size: 1.6rem; }
+  .card.hero .value { font-size: 1.9rem; }
+  .mini-bar-row { grid-template-columns: 78px 1fr 64px; }
   h1.page-title { font-size: 1.45rem; }
   main { padding-top: 18px; }
   .highlight { padding: 18px 20px; }
@@ -205,7 +243,7 @@ hr.soft { border: 0; border-top: 1px solid var(--line); margin: 26px 0; }
 }
 
 /* Vintage note under headline cards */
-.vintage-note { font-size: .82rem; color: var(--muted); margin: 0 0 10px; max-width: 100ch; }
+.vintage-note { font-size: .78rem; color: var(--muted); margin: 0 0 10px; }
 .vintage-note b { color: var(--ink); }
 
 /* Choropleth map panel */

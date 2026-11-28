@@ -14,12 +14,12 @@ const JAPAN = {
 };
 
 const HEADLINE = [
-  { key: "population", label: "Population", value: "123,802,000", sub: "123.802 million — down 550,000 (−0.44%) on 2023, 14th straight fall", year: "1 Oct 2024", source: "Statistics Bureau of Japan, Population Estimates" },
-  { key: "gdp", label: "GDP, nominal", value: "$4.19 trillion", sub: "¥609.29tn is the Cabinet Office first release (Feb 2025); later revisions raised yen GDP — current WDI vintage", year: "2024", source: "World Bank WDI, current vintage; Cabinet Office" },
-  { key: "gdppc", label: "GDP per capita", value: "$33,797", sub: "$52,364 at purchasing-power parity (PPP); IMF: ~$33,960", year: "2024", source: "World Bank WDI, current vintage" },
-  { key: "unemployment", label: "Unemployment rate", value: "2.5%", sub: "Annual average; 1.76 million unemployed; lowest since 2019", year: "2024", source: "Statistics Bureau of Japan, Labour Force Survey" },
-  { key: "poverty", label: "Relative poverty rate", value: "15.0%", sub: "Income year 2024 (latest official, MHLW 2025 survey); threshold ¥1.38m/yr; child 11.0%", year: "2024", source: "MHLW, Living Conditions Survey 2025" },
-  { key: "inflation", label: "Inflation (CPI, all items)", value: "+2.7%", sub: "Annual average; index 108.5 (2020=100). Core +2.5%, core-core +2.4%", year: "2024", source: "Statistics Bureau of Japan, CPI Annual Report" }
+  { key: "population", label: "Population", value: "123,802,000", sub: "123.802 million — down 550,000 (−0.44%) on 2023, 14th straight fall", short: "Down 550,000 (−0.44%) on 2023 — 14th straight fall", year: "1 Oct 2024", source: "Statistics Bureau of Japan, Population Estimates" },
+  { key: "gdp", label: "GDP, nominal", value: "$4.19 trillion", sub: "¥609.29tn is the Cabinet Office first release (Feb 2025); later revisions raised yen GDP — current WDI vintage", short: "¥609.29tn in yen — Cabinet Office first release", year: "2024", source: "World Bank WDI, current vintage; Cabinet Office" },
+  { key: "gdppc", label: "GDP per capita", value: "$33,797", sub: "$52,364 at purchasing-power parity (PPP); IMF: ~$33,960", short: "$52,364 at PPP", year: "2024", source: "World Bank WDI, current vintage" },
+  { key: "unemployment", label: "Unemployment rate", value: "2.5%", sub: "Annual average; 1.76 million unemployed; lowest since 2019", short: "Annual average · 1.76m jobless", year: "2024", source: "Statistics Bureau of Japan, Labour Force Survey" },
+  { key: "poverty", label: "Relative poverty rate", value: "15.0%", sub: "Income year 2024 (latest official, MHLW 2025 survey); threshold ¥1.38m/yr; child 11.0%", short: "¥1.38m/yr · child 11.0%", year: "2024", source: "MHLW, Living Conditions Survey 2025" },
+  { key: "inflation", label: "Inflation (CPI, all items)", value: "+2.7%", sub: "Annual average; index 108.5 (2020=100). Core +2.5%, core-core +2.4%", short: "Index 108.5 (2020=100)", year: "2024", source: "Statistics Bureau of Japan, CPI Annual Report" }
 ];
 
 const LIFE = {
@@ -376,3 +376,30 @@ const SPARK = {
     fmt: function (v) { return (v > 0 ? "+" : "") + v.toFixed(1) + "%"; },
     range: "+0.8% → +2.7%", source: "World Bank WDI; Statistics Bureau CPI" }
 };
+
+// ---- Delta badges for cards (29 Nov 2026) ----
+// Computed at runtime from the SAME series the sparkline draws, so a badge
+// can never disagree with its chart. mode "pct" (default): percent change
+// first → last value. mode "pp": percentage-point change (for rates).
+// "x" mode: how many times wider the last value is than the first
+// (for series that stay negative, e.g. the natural decrease / trade deficit).
+function seriesDelta(values, mode) {
+  var a = values[0].value, b = values[values.length - 1].value;
+  if (mode === "pp") {
+    var d = b - a;
+    return (d >= 0 ? "+" : "−") + Math.abs(d).toFixed(1) + "pp";
+  }
+  if (mode === "x") {
+    return (Math.abs(b) / Math.abs(a)).toFixed(1) + "× wider";
+  }
+  var pct = (b - a) / Math.abs(a) * 100;
+  return (pct >= 0 ? "+" : "−") + Math.abs(pct).toFixed(1) + "%";
+}
+function seriesArrow(values) {
+  return values[values.length - 1].value >= values[0].value ? "▲" : "▼";
+}
+// One badge string, e.g. "▼ 2.5%". Poverty is handled by callers: its
+// series is POVERTY_SURVEY (survey years only, 2012 → 2024).
+function deltaBadge(values, mode) {
+  return seriesArrow(values) + " " + seriesDelta(values, mode);
+}

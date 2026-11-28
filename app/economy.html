@@ -13,7 +13,7 @@
     <div class="brand">
       <span class="mark" aria-hidden="true">日</span>
       <h1>Nihon Numbers</h1>
-      <p class="tagline">Japan in numbers — verified, sourced, plainly stated</p>
+      <span class="badge">Verified 2024</span>
     </div>
     <nav class="main-nav" aria-label="Main navigation">
       <ul>
@@ -31,52 +31,53 @@
     <h1 class="page-title">Economy</h1>
     <p class="lede">Japan is the world's fourth-largest economy. Real growth was −0.2% in 2024; goods exports hit a record high, but the trade deficit ran for a fourth straight year.</p>
 
-    <div class="cards compact">
-      <div class="card">
+    <div class="cards bento">
+      <div class="card hero">
         <p class="label">GDP, nominal</p>
-        <p class="value">$4.19 trillion</p>
+        <p class="value-row"><span class="value">$4.19 trillion</span><span class="delta" id="delta-gdp"></span></p>
         <div class="spark" id="spark-gdp"></div>
         <p class="spark-range">$4.53tn → $4.19tn · 2015–2024</p>
-        <p class="sub">¥609.29tn (Cabinet Office first release). Later revisions higher.</p>
+        <p class="sub">¥609.29tn in yen — Cabinet Office first release.</p>
         <p class="src"><b>2024</b> · World Bank WDI, current vintage; Cabinet Office</p>
       </div>
-      <div class="card">
+      <div class="card hero">
         <p class="label">Real GDP growth</p>
-        <p class="value red">−0.2%</p>
+        <p class="value-row"><span class="value red">−0.2%</span><span class="delta" id="delta-growth"></span></p>
         <div class="spark" id="spark-growth"></div>
         <p class="spark-range">+1.8% → −0.2% · 2015–2024</p>
-        <p class="sub">Current World Bank vintage. First release (Feb 2025): +0.1%.</p>
+        <p class="sub">Current vintage · first release +0.1%.</p>
         <p class="src"><b>2024</b> · World Bank WDI</p>
       </div>
       <div class="card">
         <p class="label">GDP per capita</p>
-        <p class="value">$33,797</p>
+        <p class="value-row"><span class="value">$33,797</span><span class="delta" id="delta-gdppc"></span></p>
         <div class="spark" id="spark-gdppc"></div>
         <p class="spark-range">$35,665 → $33,797 · 2015–2024</p>
-        <p class="sub">$52,364 at purchasing-power parity (PPP). IMF: ~$33,960.</p>
+        <p class="sub">$52,364 at PPP.</p>
         <p class="src"><b>2024</b> · World Bank WDI, current vintage</p>
       </div>
       <div class="card">
         <p class="label">Unemployment rate</p>
-        <p class="value">2.5%</p>
+        <p class="value-row"><span class="value">2.5%</span><span class="delta" id="delta-unemp"></span></p>
         <div class="spark" id="spark-unemp"></div>
         <p class="spark-range">3.4% → 2.5% · 2015–2024</p>
-        <p class="sub">2024 annual average; 1.76 million unemployed; lowest since 2019.</p>
+        <p class="sub">Annual average · 1.76m jobless.</p>
         <p class="src"><b>2024</b> · Statistics Bureau of Japan, Labour Force Survey</p>
       </div>
       <div class="card">
         <p class="label">Relative poverty rate</p>
-        <p class="value">15.0%</p>
-        <p class="spark-range no-chart">Survey years only: 16.1% (2012) → 15.0% (2024) — no annual data</p>
-        <p class="sub">Threshold ¥1.38m/yr (50% of median); child poverty 11.0%. Single-parent households: 44.7%.</p>
+        <p class="value-row"><span class="value">15.0%</span><span class="delta" id="delta-poverty"></span></p>
+        <div class="spark" id="spark-poverty"></div>
+        <p class="spark-range">16.1% → 15.0% · survey years</p>
+        <p class="sub">¥1.38m/yr · child 11.0%.</p>
         <p class="src"><b>Income year 2024</b> · MHLW, Comprehensive Survey of Living Conditions 2025</p>
       </div>
       <div class="card">
         <p class="label">Inflation (CPI, all items)</p>
-        <p class="value">+2.7%</p>
+        <p class="value-row"><span class="value">+2.7%</span><span class="delta" id="delta-cpi"></span></p>
         <div class="spark" id="spark-cpi"></div>
         <p class="spark-range">+0.8% → +2.7% · 2015–2024</p>
-        <p class="sub">Annual average; index 108.5 (2020=100). Core +2.5%, core-core +2.4%.</p>
+        <p class="sub">Index 108.5 (2020=100).</p>
         <p class="src"><b>2024</b> · Statistics Bureau of Japan, CPI Annual Report</p>
       </div>
     </div>
@@ -150,34 +151,34 @@
 
     <section aria-labelledby="trade-h">
       <h2 id="trade-h">Trade, 2024</h2>
-      <div class="cards">
+      <div class="cards bento">
         <div class="card">
           <p class="label">Exports of goods (customs)</p>
-          <p class="value">¥107.088 tn</p>
-          <p class="sub">+6.2% on 2023 — a record high. In World Bank merchandise terms: $707.0 billion.</p>
+          <p class="value-row"><span class="value">¥107.088 tn</span><span class="delta" id="delta-exports"></span></p>
+          <p class="sub">Record high · +6.2% on 2023.</p>
           <p class="src"><b>2024</b> · Ministry of Finance, Trade Statistics; World Bank WDI</p>
         </div>
         <div class="card">
           <p class="label">Imports of goods (customs)</p>
-          <p class="value">¥112.716 tn</p>
-          <p class="sub">+2.1% on 2023. In World Bank merchandise terms: $743.5 billion.</p>
+          <p class="value-row"><span class="value">¥112.716 tn</span><span class="delta" id="delta-imports"></span></p>
+          <p class="sub">+2.1% on 2023.</p>
           <p class="src"><b>2024</b> · Ministry of Finance, Trade Statistics; World Bank WDI</p>
         </div>
         <div class="card">
           <p class="label">Goods trade balance</p>
-          <p class="value red">−¥5.628 tn</p>
-          <p class="sub">Deficit for the 4th straight year. In World Bank merchandise terms: −$36.5 billion.</p>
+          <p class="value-row"><span class="value red">−¥5.628 tn</span><span class="delta" id="delta-balance"></span></p>
+          <p class="sub">Deficit, 4th straight year.</p>
           <p class="src"><b>2024</b> · Ministry of Finance, Trade Statistics; World Bank WDI</p>
         </div>
         <div class="card">
           <p class="label">Exports, goods &amp; services</p>
-          <p class="value">$921.0 bn</p>
-          <p class="sub">22.0% of GDP. Imports of goods &amp; services: $958.4 billion.</p>
+          <p class="value-row"><span class="value">$921.0 bn</span></p>
+          <p class="sub">22.0% of GDP.</p>
           <p class="src"><b>2024</b> · World Bank WDI</p>
         </div>
       </div>
       <div class="note">
-        <p><b>Two trade series, shown side by side.</b> The Ministry of Finance customs figures (goods only, customs valuation, in yen) and the World Bank merchandise figures (goods, in US dollars) differ by coverage and valuation — both are shown, with the definition stated. The 2024 yen figures are from the Statistical Handbook of Japan 2026, Table 11.1; the provisional January-2025 release gave slightly different totals (exports ¥107.912tn, imports ¥112.424tn, balance −¥5.3325tn). Average exchange rate used by MOF in 2024: ¥150.97 per US$.</p>
+        <p><b>Two trade series, shown side by side.</b> World Bank merchandise terms, 2024: exports $707.0 billion, imports $743.5 billion, balance −$36.5 billion. Imports of goods &amp; services (World Bank): $958.4 billion. The Ministry of Finance customs figures (goods only, customs valuation, in yen) and the World Bank merchandise figures (goods, in US dollars) differ by coverage and valuation — both are shown, with the definition stated. The 2024 yen figures are from the Statistical Handbook of Japan 2026, Table 11.1; the provisional January-2025 release gave slightly different totals (exports ¥107.912tn, imports ¥112.424tn, balance −¥5.3325tn). Average exchange rate used by MOF in 2024: ¥150.97 per US$.</p>
       </div>
 
       <h3>Top export markets, 2024</h3>
@@ -228,12 +229,29 @@
   donutChart("gdp-donut", GDP_SECTORS, { label: "Donut chart: services 71.4%, industry 26.8%, agriculture 1.0% of GDP in 2024" });
 
   // Card sparklines, 2015–2024 (one consistent source each; see data.js).
-  sparkline("spark-gdp", SPARK.gdp.values, { fmt: SPARK.gdp.fmt, label: "Trend 2015 to 2024: GDP nominal, $4.53tn to $4.19tn" });
+  // Hero cards get a 60px sparkline, standard cards 46px. Delta badges
+  // are computed from the same series the sparkline draws. Poverty draws
+  // the 5 survey-year points (2012–2024, evenly spaced 3 years apart).
+  var povertyPts = POVERTY_SURVEY.map(function (d) { return { year: d.year, value: d.all }; });
+  sparkline("spark-gdp", SPARK.gdp.values, { height: 56, fmt: SPARK.gdp.fmt, label: "Trend 2015 to 2024: GDP nominal, $4.53tn to $4.19tn" });
   sparkline("spark-growth", GDP_GROWTH.map(function (d) { return { year: d.year, value: d.growth }; }),
-    { fmt: function (v) { return (v > 0 ? "+" : "") + v.toFixed(1) + "%"; }, label: "Trend 2015 to 2024: real GDP growth, +1.8% to -0.2%" });
-  sparkline("spark-gdppc", SPARK.gdppc.values, { fmt: SPARK.gdppc.fmt, label: "Trend 2015 to 2024: GDP per capita, $35,665 to $33,797" });
-  sparkline("spark-unemp", SPARK.unemployment.values, { fmt: SPARK.unemployment.fmt, label: "Trend 2015 to 2024: unemployment, 3.4% to 2.5%" });
-  sparkline("spark-cpi", SPARK.inflation.values, { fmt: SPARK.inflation.fmt, label: "Trend 2015 to 2024: CPI inflation, +0.8% to +2.7%" });
+    { height: 56, fmt: function (v) { return (v > 0 ? "+" : "") + v.toFixed(1) + "%"; }, label: "Trend 2015 to 2024: real GDP growth, +1.8% to -0.2%" });
+  sparkline("spark-gdppc", SPARK.gdppc.values, { height: 40, fmt: SPARK.gdppc.fmt, label: "Trend 2015 to 2024: GDP per capita, $35,665 to $33,797" });
+  sparkline("spark-unemp", SPARK.unemployment.values, { height: 40, fmt: SPARK.unemployment.fmt, label: "Trend 2015 to 2024: unemployment, 3.4% to 2.5%" });
+  sparkline("spark-poverty", povertyPts, { height: 40,
+    fmt: function (v) { return v.toFixed(1) + "%"; },
+    label: "Relative poverty by survey year: 16.1% in 2012 to 15.0% in 2024" });
+  sparkline("spark-cpi", SPARK.inflation.values, { height: 40, fmt: SPARK.inflation.fmt, label: "Trend 2015 to 2024: CPI inflation, +0.8% to +2.7%" });
+
+  document.getElementById("delta-gdp").textContent = deltaBadge(SPARK.gdp.values, "pct");
+  document.getElementById("delta-growth").textContent = deltaBadge(GDP_GROWTH.map(function (d) { return { year: d.year, value: d.growth }; }), "pp");
+  document.getElementById("delta-gdppc").textContent = deltaBadge(SPARK.gdppc.values, "pct");
+  document.getElementById("delta-unemp").textContent = deltaBadge(SPARK.unemployment.values, "pp");
+  document.getElementById("delta-poverty").textContent = deltaBadge(povertyPts, "pp");
+  document.getElementById("delta-cpi").textContent = deltaBadge(SPARK.inflation.values, "pp");
+  document.getElementById("delta-exports").textContent = deltaBadge(TRADE_SERIES.map(function (d) { return { year: d.year, value: d.exports }; }), "pct");
+  document.getElementById("delta-imports").textContent = deltaBadge(TRADE_SERIES.map(function (d) { return { year: d.year, value: d.imports }; }), "pct");
+  document.getElementById("delta-balance").textContent = deltaBadge(TRADE_SERIES.map(function (d) { return { year: d.year, value: d.balance }; }), "x");
 
   // Relative poverty: survey years only (2012, 2015, 2018, 2021, 2024) —
   // grouped bars, no interpolation between points.
